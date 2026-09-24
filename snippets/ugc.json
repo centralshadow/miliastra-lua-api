@@ -1,0 +1,40 @@
+{
+  "UGC脚本模板": {
+    "prefix": "ugc-script",
+    "body": [
+      "local control = game.FindClientUIRoot(\"$1\")",
+      "",
+      "function OnStart()",
+      "\tprint(\"脚本启动\")",
+      "\tcontrol:SetActive(true)",
+      "end",
+      "",
+      "function OnUpdate(dt)",
+      "\t$0",
+      "end",
+      "",
+      "function OnDestroy()",
+      "\tprint(\"脚本销毁\")",
+      "end"
+    ],
+    "description": "千星奇域客户端脚本基础模板（生命周期 + 控件获取）"
+  },
+  "UGC补间动画": {
+    "prefix": "ugc-tween",
+    "body": [
+      "game.Tween($1, { $2 }, ${3:0.3})",
+      "\t:SetEase(Enum.EaseType.OutQuad)",
+      "\t:Play()"
+    ],
+    "description": "创建并播放补间动画"
+  },
+  "UGC服务器信号": {
+    "prefix": "ugc-signal",
+    "body": [
+      "local signal = game.ServerSignal(\"$1\")",
+      "signal:AddInt($2)",
+      "signal:SendSignal()"
+    ],
+    "description": "创建并发送服务器信号"
+  }
+}

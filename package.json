@@ -1,0 +1,70 @@
+{
+  "name": "genshin-ugc-lua-api",
+  "displayName": "Genshin UGC Lua API",
+  "description": "原神·千星奇域客户端脚本 API 智能提示与类型检查",
+  "version": "0.1.0",
+  "publisher": "centralshadow",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "lua",
+    "genshin",
+    "ugc",
+    "MiliLua",
+    "Miliastra",
+    "千星奇域"
+  ],
+  "activationEvents": [
+    "onLanguage:lua"
+  ],
+  "extensionDependencies": [
+    "sumneko.lua"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Genshin UGC Lua",
+      "properties": {
+        "genshinUgc.injectLibrary": {
+          "type": "boolean",
+          "default": true,
+          "description": "自动将千星奇域 API 定义注入 Lua Language Server（Lua.workspace.library）"
+        },
+        "genshinUgc.promptRestart": {
+          "type": "boolean",
+          "default": true,
+          "description": "首次注入后提示重启 Lua Server 以生效"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "genshinUgc.restartLuaServer",
+        "title": "Genshin UGC: 重启 Lua Server"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "lua",
+        "path": "./snippets/ugc.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "@types/node": "24.x",
+    "typescript": "^5.9.0"
+  }
+}

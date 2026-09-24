@@ -1,0 +1,7427 @@
+{
+  "meta": {
+    "source": "原神千星奇域·综合指南.html",
+    "generated_at": "2026-09-23T17:30:32",
+    "counts": {
+      "entries": 259,
+      "functions": 157,
+      "fields": 100,
+      "globals": 2,
+      "enum_types": 27,
+      "enum_values": 394,
+      "warnings": 2
+    }
+  },
+  "entries": [
+    {
+      "id": "OnInit",
+      "kind": "function",
+      "owner": null,
+      "name": "OnInit",
+      "signature": "OnInit()",
+      "params": [],
+      "returns": [],
+      "doc": "脚本初始化时调用",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "脚本生命周期"
+      ]
+    },
+    {
+      "id": "OnStart",
+      "kind": "function",
+      "owner": null,
+      "name": "OnStart",
+      "signature": "OnStart()",
+      "params": [],
+      "returns": [],
+      "doc": "脚本启动时调用",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "脚本生命周期"
+      ]
+    },
+    {
+      "id": "OnEnable",
+      "kind": "function",
+      "owner": null,
+      "name": "OnEnable",
+      "signature": "OnEnable()",
+      "params": [],
+      "returns": [],
+      "doc": "脚本启用时调用",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "脚本生命周期"
+      ]
+    },
+    {
+      "id": "OnDisable",
+      "kind": "function",
+      "owner": null,
+      "name": "OnDisable",
+      "signature": "OnDisable()",
+      "params": [],
+      "returns": [],
+      "doc": "脚本停用时调用",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "脚本生命周期"
+      ]
+    },
+    {
+      "id": "OnUpdate",
+      "kind": "function",
+      "owner": null,
+      "name": "OnUpdate",
+      "signature": "OnUpdate(dt)",
+      "params": [
+        {
+          "name": "dt",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": "dt",
+          "type": "number"
+        }
+      ],
+      "doc": "脚本逐帧更新时调用，不受关卡时停影响",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "脚本生命周期"
+      ]
+    },
+    {
+      "id": "OnLevelUpdate",
+      "kind": "function",
+      "owner": null,
+      "name": "OnLevelUpdate",
+      "signature": "OnLevelUpdate(dt)",
+      "params": [
+        {
+          "name": "dt",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": "dt",
+          "type": "number"
+        }
+      ],
+      "doc": "关卡逐帧更新时调用，受关卡时停影响",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "脚本生命周期"
+      ]
+    },
+    {
+      "id": "OnDestroy",
+      "kind": "function",
+      "owner": null,
+      "name": "OnDestroy",
+      "signature": "OnDestroy()",
+      "params": [],
+      "returns": [],
+      "doc": "脚本销毁时调用",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "脚本生命周期"
+      ]
+    },
+    {
+      "id": "script:EnableUpdate",
+      "kind": "method",
+      "owner": "script",
+      "name": "EnableUpdate",
+      "signature": "script:EnableUpdate(enabled: boolean)",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "控制当前脚本的 Tick 更新； false 关闭， true 重新启用",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "typeof",
+      "kind": "function",
+      "owner": null,
+      "name": "typeof",
+      "signature": "typeof(value)",
+      "params": [
+        {
+          "name": "value",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string"
+        }
+      ],
+      "doc": "返回运行时类型名称；用于识别宿主对象",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(1)类型查询"
+      ]
+    },
+    {
+      "id": "print",
+      "kind": "function",
+      "owner": null,
+      "name": "print",
+      "signature": "print(...)",
+      "params": [
+        {
+          "name": "...",
+          "type": "vararg",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "将传入值写入普通级别日志；该函数不阻断运行",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(2)日志和调试"
+      ]
+    },
+    {
+      "id": "printerr",
+      "kind": "function",
+      "owner": null,
+      "name": "printerr",
+      "signature": "printerr(...)",
+      "params": [
+        {
+          "name": "...",
+          "type": "vararg",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "将传入值写入错误级别日志；该函数不抛出 Lua 错误，也不阻断运行",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(2)日志和调试"
+      ]
+    },
+    {
+      "id": "debug.traceback",
+      "kind": "function",
+      "owner": "debug",
+      "name": "traceback",
+      "signature": "debug.traceback([message[, level]])",
+      "params": [
+        {
+          "name": "message",
+          "type": "any",
+          "optional": true
+        },
+        {
+          "name": "level",
+          "type": "any",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string"
+        }
+      ],
+      "doc": "生成并返回调用栈文本； message 添加文本开头的说明， level 指定调用栈起始层级；该函数仅返回文本，不自动写入日志",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(2)日志和调试"
+      ]
+    },
+    {
+      "id": "game.PrintClientUITree",
+      "kind": "function",
+      "owner": "game",
+      "name": "PrintClientUITree",
+      "signature": "game.PrintClientUITree()",
+      "params": [],
+      "returns": [],
+      "doc": "将当前客户端控件树按父子层级写入日志",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(2)日志和调试"
+      ]
+    },
+    {
+      "id": "math.isnan",
+      "kind": "function",
+      "owner": "math",
+      "name": "isnan",
+      "signature": "math.isnan(n)",
+      "params": [
+        {
+          "name": "n",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "判断数值是否为 NaN",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(3)数值检查"
+      ]
+    },
+    {
+      "id": "math.isinf",
+      "kind": "function",
+      "owner": "math",
+      "name": "isinf",
+      "signature": "math.isinf(n)",
+      "params": [
+        {
+          "name": "n",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "判断数值是否为正负无穷",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(3)数值检查"
+      ]
+    },
+    {
+      "id": "script",
+      "kind": "global",
+      "owner": null,
+      "name": "script",
+      "type": "Script",
+      "doc": "当前脚本",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(4)全局变量"
+      ]
+    },
+    {
+      "id": "Enum",
+      "kind": "global",
+      "owner": null,
+      "name": "Enum",
+      "type": "Enum",
+      "doc": "枚举",
+      "class": "",
+      "section": [
+        "具体介绍",
+        "全局API",
+        "(4)全局变量"
+      ]
+    },
+    {
+      "id": "Color",
+      "kind": "function",
+      "owner": null,
+      "name": "Color",
+      "signature": "Color(r: number, g: number, b: number, a: number?)",
+      "params": [
+        {
+          "name": "r",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "g",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "a",
+          "type": "number?",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ColorValue"
+        }
+      ],
+      "doc": "由 0–255 RGBA 创建颜色； a 可省略，也可传 nil 。传nil时等同于255（不透明）",
+      "class": "Color",
+      "section": [
+        "具体介绍",
+        "Color",
+        "(1)构造函数"
+      ]
+    },
+    {
+      "id": "Color.FromRGB",
+      "kind": "function",
+      "owner": "Color",
+      "name": "FromRGB",
+      "signature": "Color.FromRGB(r: number, g: number, b: number)",
+      "params": [
+        {
+          "name": "r",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "g",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ColorValue"
+        }
+      ],
+      "doc": "由 0–255 RGB 创建颜色",
+      "class": "Color",
+      "section": [
+        "具体介绍",
+        "Color",
+        "(2)函数"
+      ]
+    },
+    {
+      "id": "Color.FromRGBA",
+      "kind": "function",
+      "owner": "Color",
+      "name": "FromRGBA",
+      "signature": "Color.FromRGBA(r: number, g: number, b: number, a: number?)",
+      "params": [
+        {
+          "name": "r",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "g",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "a",
+          "type": "number?",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ColorValue"
+        }
+      ],
+      "doc": "由 0–255 RGBA 创建颜色； a 可省略或传 nil 。传nil时等同于255（不透明）",
+      "class": "Color",
+      "section": [
+        "具体介绍",
+        "Color",
+        "(2)函数"
+      ]
+    },
+    {
+      "id": "Color.ToRGBA",
+      "kind": "function",
+      "owner": "Color",
+      "name": "ToRGBA",
+      "signature": "Color.ToRGBA(colorValue: ColorValue)",
+      "params": [
+        {
+          "name": "colorValue",
+          "type": "ColorValue",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": "r",
+          "type": "number"
+        },
+        {
+          "name": "g",
+          "type": "number"
+        },
+        {
+          "name": "b",
+          "type": "number"
+        },
+        {
+          "name": "a",
+          "type": "number"
+        }
+      ],
+      "doc": "将颜色拆分为0-255的RGBA四个值",
+      "class": "Color",
+      "section": [
+        "具体介绍",
+        "Color",
+        "(2)函数"
+      ]
+    },
+    {
+      "id": "Script.alive",
+      "kind": "field",
+      "owner": "Script",
+      "name": "alive",
+      "type": "boolean",
+      "access": "readonly",
+      "doc": "脚本实例是否存活",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "Script.scriptMappingId",
+      "kind": "field",
+      "owner": "Script",
+      "name": "scriptMappingId",
+      "type": "integer",
+      "access": "readonly",
+      "doc": "脚本映射ID",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "Script.object",
+      "kind": "field",
+      "owner": "Script",
+      "name": "object",
+      "type": "any",
+      "access": "readonly",
+      "doc": "脚本所挂载的宿主对象",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "Script.path",
+      "kind": "field",
+      "owner": "Script",
+      "name": "path",
+      "type": "string",
+      "access": "readonly",
+      "doc": "脚本路径",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "Script.enabled",
+      "kind": "field",
+      "owner": "Script",
+      "name": "enabled",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "脚本启用状态",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "script:GetParam",
+      "kind": "method",
+      "owner": "script",
+      "name": "GetParam",
+      "signature": "script:GetParam(paramName: string)",
+      "params": [
+        {
+          "name": "paramName",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "any"
+        }
+      ],
+      "doc": "按变量名称 paramName 读取当前脚本内对应变量的参数",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "script:Invoke",
+      "kind": "method",
+      "owner": "script",
+      "name": "Invoke",
+      "signature": "script:Invoke(funcName: string, ...: any)",
+      "params": [
+        {
+          "name": "funcName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "...",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "在UI脚本内定义的全局方法（脚本内环境）；调用当前脚本中名称为 funcName 的函数；参数应使用运行时支持的可传递类型",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "script:RegisterServerSignalHandler",
+      "kind": "method",
+      "owner": "script",
+      "name": "RegisterServerSignalHandler",
+      "signature": "script:RegisterServerSignalHandler(signalName: string, callback: fun(signalName: string, signalParams: any[]))",
+      "params": [
+        {
+          "name": "signalName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "fun(signalName: string, signalParams: any[])",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "注册 signalName 对应的服务器信号监听；回调参数依次为信号名称和信号参数数组",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "script:UnregisterServerSignalHandler",
+      "kind": "method",
+      "owner": "script",
+      "name": "UnregisterServerSignalHandler",
+      "signature": "script:UnregisterServerSignalHandler(signalName: string)",
+      "params": [
+        {
+          "name": "signalName",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除 signalName 对应的服务器信号监听",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "script:RegisterCustomVariableChangedHandler",
+      "kind": "method",
+      "owner": "script",
+      "name": "RegisterCustomVariableChangedHandler",
+      "signature": "script:RegisterCustomVariableChangedHandler(entityType: CustomVariableEntityType, customVariableName: string, callback: fun(entityType: CustomVariableEntityType, customVariableName: string))",
+      "params": [
+        {
+          "name": "entityType",
+          "type": "CustomVariableEntityType",
+          "optional": false
+        },
+        {
+          "name": "customVariableName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "fun(entityType: CustomVariableEntityType, customVariableName: string)",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "监听 entityType 和 customVariableName 对应的全局自定义变量变化；回调仅提供实体类型和变量名称，当前值需通过 game.GetGlobalCustomVariableValue 读取",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "script:UnregisterCustomVariableChangedHandler",
+      "kind": "method",
+      "owner": "script",
+      "name": "UnregisterCustomVariableChangedHandler",
+      "signature": "script:UnregisterCustomVariableChangedHandler(entityType: CustomVariableEntityType, customVariableName: string)",
+      "params": [
+        {
+          "name": "entityType",
+          "type": "CustomVariableEntityType",
+          "optional": false
+        },
+        {
+          "name": "customVariableName",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除 entityType 和 customVariableName 对应的自定义变量监听",
+      "class": "Script",
+      "section": [
+        "具体介绍",
+        "Script",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "game.InstantiateClientUIControl",
+      "kind": "function",
+      "owner": "game",
+      "name": "InstantiateClientUIControl",
+      "signature": "game.InstantiateClientUIControl(controlPrefabIndex: integer, parent: ClientUIBaseControl)",
+      "params": [
+        {
+          "name": "controlPrefabIndex",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "parent",
+          "type": "ClientUIBaseControl",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl"
+        }
+      ],
+      "doc": "根据已配置的控件模板索引，在 parent 下创建控件实例",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(1)UI 与层级"
+      ]
+    },
+    {
+      "id": "game.DestroyClientUIControl",
+      "kind": "function",
+      "owner": "game",
+      "name": "DestroyClientUIControl",
+      "signature": "game.DestroyClientUIControl(control: ClientUIBaseControl)",
+      "params": [
+        {
+          "name": "control",
+          "type": "ClientUIBaseControl",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "销毁指定客户端控件实例",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(1)UI 与层级"
+      ]
+    },
+    {
+      "id": "game.GetClientUIControl",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetClientUIControl",
+      "signature": "game.GetClientUIControl(controlId: integer)",
+      "params": [
+        {
+          "name": "controlId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl"
+        }
+      ],
+      "doc": "按客户端控件运行时ID获取控件",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(1)UI 与层级"
+      ]
+    },
+    {
+      "id": "game.FindClientUIRoot",
+      "kind": "function",
+      "owner": "game",
+      "name": "FindClientUIRoot",
+      "signature": "game.FindClientUIRoot(nodeName: string)",
+      "params": [
+        {
+          "name": "nodeName",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl"
+        }
+      ],
+      "doc": "查找名称为 nodeName 的 UI 根控件",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(1)UI 与层级"
+      ]
+    },
+    {
+      "id": "game.GetClientUIRoots",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetClientUIRoots",
+      "signature": "game.GetClientUIRoots()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl[]"
+        }
+      ],
+      "doc": "获取全部 UI 根控件。即实际显示的客户端控件容器画布中的默认容器节点",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(1)UI 与层级"
+      ]
+    },
+    {
+      "id": "game.GetUICanvasSize",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetUICanvasSize",
+      "signature": "game.GetUICanvasSize()",
+      "params": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "doc": "获取 UI 画布宽高",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(1)UI 与层级"
+      ]
+    },
+    {
+      "id": "game.GetCursorUIPos",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetCursorUIPos",
+      "signature": "game.GetCursorUIPos()",
+      "params": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "doc": "获取光标 UI 坐标",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(1)UI 与层级"
+      ]
+    },
+    {
+      "id": "game.GetDevice",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetDevice",
+      "signature": "game.GetDevice()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "Device"
+        }
+      ],
+      "doc": "获取当前输入设备类型",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(2)输入与聚焦"
+      ]
+    },
+    {
+      "id": "game.SetControllerFocus",
+      "kind": "function",
+      "owner": "game",
+      "name": "SetControllerFocus",
+      "signature": "game.SetControllerFocus(control: ClientUIBaseControl)",
+      "params": [
+        {
+          "name": "control",
+          "type": "ClientUIBaseControl",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置手柄当前聚焦控件",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(2)输入与聚焦"
+      ]
+    },
+    {
+      "id": "game.GetControllerFocus",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetControllerFocus",
+      "signature": "game.GetControllerFocus()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl"
+        }
+      ],
+      "doc": "获取当前聚焦控件",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(2)输入与聚焦"
+      ]
+    },
+    {
+      "id": "game.GetControllerLeftStickAxis",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetControllerLeftStickAxis",
+      "signature": "game.GetControllerLeftStickAxis()",
+      "params": [],
+      "returns": [
+        {
+          "name": "horizontal",
+          "type": "number"
+        },
+        {
+          "name": "vertical",
+          "type": "number"
+        }
+      ],
+      "doc": "获取左摇杆轴值",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(2)输入与聚焦"
+      ]
+    },
+    {
+      "id": "game.GetControllerRightStickAxis",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetControllerRightStickAxis",
+      "signature": "game.GetControllerRightStickAxis()",
+      "params": [],
+      "returns": [
+        {
+          "name": "horizontal",
+          "type": "number"
+        },
+        {
+          "name": "vertical",
+          "type": "number"
+        }
+      ],
+      "doc": "获取右摇杆轴值",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(2)输入与聚焦"
+      ]
+    },
+    {
+      "id": "game.Tween",
+      "kind": "function",
+      "owner": "game",
+      "name": "Tween",
+      "signature": "game.Tween(object: any, tweenDataTable: table, duration: number)",
+      "params": [
+        {
+          "name": "object",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "tweenDataTable",
+          "type": "table",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Tween"
+        }
+      ],
+      "doc": "按目标字段和持续时间为对象创建补间动画。传入参数分别为传入对象、传入对象的tweenable字段名为键，目标值为值组成的table，持续时间。",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(3)补间动画、服务器信号与自定义变量"
+      ]
+    },
+    {
+      "id": "game.TweenSequence",
+      "kind": "function",
+      "owner": "game",
+      "name": "TweenSequence",
+      "signature": "game.TweenSequence()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "创建空的补间动画序列",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(3)补间动画、服务器信号与自定义变量"
+      ]
+    },
+    {
+      "id": "game.ServerSignal",
+      "kind": "function",
+      "owner": "game",
+      "name": "ServerSignal",
+      "signature": "game.ServerSignal(signalName: string)",
+      "params": [
+        {
+          "name": "signalName",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ServerSignal"
+        }
+      ],
+      "doc": "使用服务器约定的信号名称 signalName 创建服务器信号",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(3)补间动画、服务器信号与自定义变量"
+      ]
+    },
+    {
+      "id": "game.GetGlobalCustomVariableValue",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetGlobalCustomVariableValue",
+      "signature": "game.GetGlobalCustomVariableValue(entityType: CustomVariableEntityType, customVariableName: string)",
+      "params": [
+        {
+          "name": "entityType",
+          "type": "CustomVariableEntityType",
+          "optional": false
+        },
+        {
+          "name": "customVariableName",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "any"
+        }
+      ],
+      "doc": "读取 entityType 和 customVariableName 对应的全局自定义变量，支持复杂变量结构（列表、字典、结构体）",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(3)补间动画、服务器信号与自定义变量"
+      ]
+    },
+    {
+      "id": "game.PauseLevelTime",
+      "kind": "function",
+      "owner": "game",
+      "name": "PauseLevelTime",
+      "signature": "game.PauseLevelTime(pause: boolean)",
+      "params": [
+        {
+          "name": "pause",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "单人模式下设置关卡时停状态； true 开启， false 关闭；不暂停脚本自身",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.IsLevelTimePaused",
+      "kind": "function",
+      "owner": "game",
+      "name": "IsLevelTimePaused",
+      "signature": "game.IsLevelTimePaused()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "查询是否处于关卡时停",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.PlayAudio2D",
+      "kind": "function",
+      "owner": "game",
+      "name": "PlayAudio2D",
+      "signature": "game.PlayAudio2D(audioId: integer)",
+      "params": [
+        {
+          "name": "audioId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "integer"
+        }
+      ],
+      "doc": "按已配置的音效 ID 播放 2D 音效，并返回音效实例 ID",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.StopAudio",
+      "kind": "function",
+      "owner": "game",
+      "name": "StopAudio",
+      "signature": "game.StopAudio(audioInstanceId: integer)",
+      "params": [
+        {
+          "name": "audioInstanceId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "停止指定音效实例",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.IsAudioAlive",
+      "kind": "function",
+      "owner": "game",
+      "name": "IsAudioAlive",
+      "signature": "game.IsAudioAlive(audioInstanceId: integer)",
+      "params": [
+        {
+          "name": "audioInstanceId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "查询音效实例是否存活",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.GetLanguageType",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetLanguageType",
+      "signature": "game.GetLanguageType()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "LanguageType"
+        }
+      ],
+      "doc": "获取当前语言",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.GetStageMode",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetStageMode",
+      "signature": "game.GetStageMode()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "StageMode"
+        }
+      ],
+      "doc": "获取当前关卡模式",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.IsTestPlay",
+      "kind": "function",
+      "owner": "game",
+      "name": "IsTestPlay",
+      "signature": "game.IsTestPlay()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "查询当前是否处于测试游玩状态",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "game.GetText",
+      "kind": "function",
+      "owner": "game",
+      "name": "GetText",
+      "signature": "game.GetText(textMapId: string)",
+      "params": [
+        {
+          "name": "textMapId",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string"
+        }
+      ],
+      "doc": "按已配置的文本映射 ID 获取本地化文本",
+      "class": "game",
+      "section": [
+        "具体介绍",
+        "game",
+        "(4)关卡、音效与本地化"
+      ]
+    },
+    {
+      "id": "Tween:SetEase",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "SetEase",
+      "signature": "Tween:SetEase(easeType: EaseType)",
+      "params": [
+        {
+          "name": "easeType",
+          "type": "EaseType",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Tween"
+        }
+      ],
+      "doc": "设置缓动类型并返回当前实例",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:SetRelative",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "SetRelative",
+      "signature": "Tween:SetRelative(relative: boolean)",
+      "params": [
+        {
+          "name": "relative",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Tween"
+        }
+      ],
+      "doc": "设置 tweenDataTable 中目标值的解释方式； false 表示绝对目标值， true 表示相对当前值的增量",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:Play",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "Play",
+      "signature": "Tween:Play()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "Tween"
+        }
+      ],
+      "doc": "开始播放并返回当前实例",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:Pause",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "Pause",
+      "signature": "Tween:Pause()",
+      "params": [],
+      "returns": [],
+      "doc": "暂停并保留当前进度",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:Resume",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "Resume",
+      "signature": "Tween:Resume()",
+      "params": [],
+      "returns": [],
+      "doc": "从暂停处继续播放",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:Restart",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "Restart",
+      "signature": "Tween:Restart()",
+      "params": [],
+      "returns": [],
+      "doc": "回到初始状态并重新播放",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:Complete",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "Complete",
+      "signature": "Tween:Complete()",
+      "params": [],
+      "returns": [],
+      "doc": "立即切换到结束状态并完成",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:Kill",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "Kill",
+      "signature": "Tween:Kill(complete: boolean)",
+      "params": [
+        {
+          "name": "complete",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "销毁实例； true 表示先切换到结束状态并触发完成回调， false 表示保持当前状态结束且不触发完成回调",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:SetOnComplete",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "SetOnComplete",
+      "signature": "Tween:SetOnComplete(onComplete: fun())",
+      "params": [
+        {
+          "name": "onComplete",
+          "type": "fun()",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Tween"
+        }
+      ],
+      "doc": "设置全部循环完成后的回调并返回当前实例",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:SetOnStepComplete",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "SetOnStepComplete",
+      "signature": "Tween:SetOnStepComplete(onStepComplete: fun())",
+      "params": [
+        {
+          "name": "onStepComplete",
+          "type": "fun()",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Tween"
+        }
+      ],
+      "doc": "设置步骤完成回调并返回当前实例",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "Tween:SetLoops",
+      "kind": "method",
+      "owner": "Tween",
+      "name": "SetLoops",
+      "signature": "Tween:SetLoops(times: integer)",
+      "params": [
+        {
+          "name": "times",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Tween"
+        }
+      ],
+      "doc": "设置循环次数并返回当前实例；负数表示无限循环",
+      "class": "Tween",
+      "section": [
+        "具体介绍",
+        "Tween",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Append",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Append",
+      "signature": "TweenSequence:Append(tween: Tween)",
+      "params": [
+        {
+          "name": "tween",
+          "type": "Tween",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "在序列末尾接入补间动画补间动画",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:AppendInterval",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "AppendInterval",
+      "signature": "TweenSequence:AppendInterval(interval: number)",
+      "params": [
+        {
+          "name": "interval",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "在序列末尾接入指定秒数的等待时间",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:AppendCallback",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "AppendCallback",
+      "signature": "TweenSequence:AppendCallback(callback: fun())",
+      "params": [
+        {
+          "name": "callback",
+          "type": "fun()",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "在序列末尾接入回调",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Join",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Join",
+      "signature": "TweenSequence:Join(tween: Tween)",
+      "params": [
+        {
+          "name": "tween",
+          "type": "Tween",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "与当前队尾步骤同时播放；该步骤以最晚结束者为准",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Insert",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Insert",
+      "signature": "TweenSequence:Insert(time: number, tween: Tween)",
+      "params": [
+        {
+          "name": "time",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "tween",
+          "type": "Tween",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "在指定时间点插入并行补间动画补间动画",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:InsertCallback",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "InsertCallback",
+      "signature": "TweenSequence:InsertCallback(time: number, callback: fun())",
+      "params": [
+        {
+          "name": "time",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "fun()",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "在指定时间点插入回调",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Play",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Play",
+      "signature": "TweenSequence:Play()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "开始播放并返回当前实例",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Pause",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Pause",
+      "signature": "TweenSequence:Pause()",
+      "params": [],
+      "returns": [],
+      "doc": "暂停序列",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Resume",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Resume",
+      "signature": "TweenSequence:Resume()",
+      "params": [],
+      "returns": [],
+      "doc": "继续播放序列",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Restart",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Restart",
+      "signature": "TweenSequence:Restart()",
+      "params": [],
+      "returns": [],
+      "doc": "回到初始状态并重新播放",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Complete",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Complete",
+      "signature": "TweenSequence:Complete()",
+      "params": [],
+      "returns": [],
+      "doc": "立即完成整个序列",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:Kill",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "Kill",
+      "signature": "TweenSequence:Kill(complete: boolean)",
+      "params": [
+        {
+          "name": "complete",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "销毁序列； true 表示先完成， false 表示保持当前状态结束",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:SetOnComplete",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "SetOnComplete",
+      "signature": "TweenSequence:SetOnComplete(onComplete: fun())",
+      "params": [
+        {
+          "name": "onComplete",
+          "type": "fun()",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "设置整个序列完成回调并返回当前实例",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:SetOnStepComplete",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "SetOnStepComplete",
+      "signature": "TweenSequence:SetOnStepComplete(onStepComplete: fun())",
+      "params": [
+        {
+          "name": "onStepComplete",
+          "type": "fun()",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "设置步骤完成回调并返回当前实例",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "TweenSequence:SetLoops",
+      "kind": "method",
+      "owner": "TweenSequence",
+      "name": "SetLoops",
+      "signature": "TweenSequence:SetLoops(times: integer)",
+      "params": [
+        {
+          "name": "times",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "TweenSequence"
+        }
+      ],
+      "doc": "设置循环次数并返回当前实例；负数表示无限循环",
+      "class": "TweenSequence",
+      "section": [
+        "具体介绍",
+        "TweenSequence",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddParam",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddParam",
+      "signature": "ServerSignal:AddParam(paramType: ParamType, paramValue: any)",
+      "params": [
+        {
+          "name": "paramType",
+          "type": "ParamType",
+          "optional": false
+        },
+        {
+          "name": "paramValue",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "paramType 指定参数类型， paramValue 指定参数值",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:SendSignal",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "SendSignal",
+      "signature": "ServerSignal:SendSignal()",
+      "params": [],
+      "returns": [],
+      "doc": "发送已构建的 服务器信号",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddInt",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddInt",
+      "signature": "ServerSignal:AddInt(intValue: integer)",
+      "params": [
+        {
+          "name": "intValue",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加整数参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddIntList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddIntList",
+      "signature": "ServerSignal:AddIntList(intListValue: integer[])",
+      "params": [
+        {
+          "name": "intListValue",
+          "type": "integer[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加整数列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddFloat",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddFloat",
+      "signature": "ServerSignal:AddFloat(floatValue: number)",
+      "params": [
+        {
+          "name": "floatValue",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加浮点数参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddFloatList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddFloatList",
+      "signature": "ServerSignal:AddFloatList(floatListValue: number[])",
+      "params": [
+        {
+          "name": "floatListValue",
+          "type": "number[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加浮点数列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddString",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddString",
+      "signature": "ServerSignal:AddString(stringValue: string)",
+      "params": [
+        {
+          "name": "stringValue",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加字符串参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddStringList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddStringList",
+      "signature": "ServerSignal:AddStringList(stringListValue: string[])",
+      "params": [
+        {
+          "name": "stringListValue",
+          "type": "string[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加字符串列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddVector3",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddVector3",
+      "signature": "ServerSignal:AddVector3(vector3Value: table)",
+      "params": [
+        {
+          "name": "vector3Value",
+          "type": "table",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加三维向量参数；传入以x,y,z为键，目标值为值组成的table",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddVector3List",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddVector3List",
+      "signature": "ServerSignal:AddVector3List(vector3ListValue: table[])",
+      "params": [
+        {
+          "name": "vector3ListValue",
+          "type": "table[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加三维向量列表参数；传入以x,y,z为键，目标值为值组成的table列表。",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddBool",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddBool",
+      "signature": "ServerSignal:AddBool(boolValue: boolean)",
+      "params": [
+        {
+          "name": "boolValue",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加布尔值参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddBoolList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddBoolList",
+      "signature": "ServerSignal:AddBoolList(boolListValue: boolean[])",
+      "params": [
+        {
+          "name": "boolListValue",
+          "type": "boolean[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加布尔值列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddGuid",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddGuid",
+      "signature": "ServerSignal:AddGuid(guidValue: integer)",
+      "params": [
+        {
+          "name": "guidValue",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加 GUID 参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddGuidList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddGuidList",
+      "signature": "ServerSignal:AddGuidList(guidListValue: integer[])",
+      "params": [
+        {
+          "name": "guidListValue",
+          "type": "integer[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加 GUID 列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddEntity",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddEntity",
+      "signature": "ServerSignal:AddEntity(entityValue: integer)",
+      "params": [
+        {
+          "name": "entityValue",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加实体参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddEntityList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddEntityList",
+      "signature": "ServerSignal:AddEntityList(entityListValue: integer[])",
+      "params": [
+        {
+          "name": "entityListValue",
+          "type": "integer[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加实体列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddPrefabId",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddPrefabId",
+      "signature": "ServerSignal:AddPrefabId(prefabIdValue: integer)",
+      "params": [
+        {
+          "name": "prefabIdValue",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加元件 ID 参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddPrefabIdList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddPrefabIdList",
+      "signature": "ServerSignal:AddPrefabIdList(prefabIdListValue: integer[])",
+      "params": [
+        {
+          "name": "prefabIdListValue",
+          "type": "integer[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加元件 ID 列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddConfigId",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddConfigId",
+      "signature": "ServerSignal:AddConfigId(configIdValue: integer)",
+      "params": [
+        {
+          "name": "configIdValue",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加配置 ID 参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ServerSignal:AddConfigIdList",
+      "kind": "method",
+      "owner": "ServerSignal",
+      "name": "AddConfigIdList",
+      "signature": "ServerSignal:AddConfigIdList(configIdListValue: integer[])",
+      "params": [
+        {
+          "name": "configIdListValue",
+          "type": "integer[]",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "添加配置 ID 列表参数",
+      "class": "ServerSignal",
+      "section": [
+        "具体介绍",
+        "ServerSignal",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "EnumItem.Name",
+      "kind": "field",
+      "owner": "EnumItem",
+      "name": "Name",
+      "type": "string",
+      "access": "readonly",
+      "doc": "枚举值名称",
+      "class": "EnumItem",
+      "section": [
+        "具体介绍",
+        "EnumItem",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "EnumItem.FullName",
+      "kind": "field",
+      "owner": "EnumItem",
+      "name": "FullName",
+      "type": "string",
+      "access": "readonly",
+      "doc": "枚举值完整名称",
+      "class": "EnumItem",
+      "section": [
+        "具体介绍",
+        "EnumItem",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "EnumItem.EnumType",
+      "kind": "field",
+      "owner": "EnumItem",
+      "name": "EnumType",
+      "type": "string",
+      "access": "readonly",
+      "doc": "枚举类型名称",
+      "class": "EnumItem",
+      "section": [
+        "具体介绍",
+        "EnumItem",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.alive",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "alive",
+      "type": "boolean",
+      "access": "readonly",
+      "doc": "控件是否存活",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.id",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "id",
+      "type": "integer",
+      "access": "readonly",
+      "doc": "运行时ID",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.prefabIndex",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "prefabIndex",
+      "type": "integer",
+      "access": "readonly",
+      "doc": "控件模板索引",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.active",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "active",
+      "type": "boolean",
+      "access": "readonly",
+      "doc": "激活状态； true 时控件可见且挂载脚本逻辑运行， false 时控件不可见且脚本逻辑停止运行。默认为false。",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.activeInHierarchy",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "activeInHierarchy",
+      "type": "boolean",
+      "access": "readonly",
+      "doc": "计入全部父级后的实际激活状态",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.visible",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "visible",
+      "type": "boolean",
+      "access": "readonly",
+      "doc": "仅控制可见性，不改变激活状态或脚本逻辑运行状态",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.name",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "name",
+      "type": "string",
+      "access": "readwrite",
+      "doc": "控件名称",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.parent",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "parent",
+      "type": "ClientUIBaseControl",
+      "access": "readwrite",
+      "doc": "父控件",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.anchoredPositionX",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "anchoredPositionX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "位置、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.anchoredPositionY",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "anchoredPositionY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "位置、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.sizeDeltaX",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "sizeDeltaX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "大小差异、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.sizeDeltaY",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "sizeDeltaY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "大小差异、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.anchorMinX",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "anchorMinX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "最小锚点、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.anchorMinY",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "anchorMinY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "最小锚点、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.anchorMaxX",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "anchorMaxX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "最大锚点、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.anchorMaxY",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "anchorMaxY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "最大锚点、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.pivotX",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "pivotX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "中心、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.pivotY",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "pivotY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "中心、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.localScaleX",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "localScaleX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "缩放、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.localScaleY",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "localScaleY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "缩放、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.localScaleZ",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "localScaleZ",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "缩放、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.localRotationX",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "localRotationX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "旋转、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.localRotationY",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "localRotationY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "旋转、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.localRotationZ",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "localRotationZ",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "旋转、Tweenable",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIBaseControl.canControllerFocus",
+      "kind": "field",
+      "owner": "ClientUIBaseControl",
+      "name": "canControllerFocus",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "可被手柄导航摇杆聚焦",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "GetChildren",
+      "kind": "function",
+      "owner": null,
+      "name": "GetChildren",
+      "signature": "GetChildren()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl[]"
+        }
+      ],
+      "doc": "获取直接子控件",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "GetChild",
+      "kind": "function",
+      "owner": null,
+      "name": "GetChild",
+      "signature": "GetChild(name)",
+      "params": [
+        {
+          "name": "name",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl"
+        }
+      ],
+      "doc": "获取当前控件中名称为 name 的直接子控件",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "FindChild",
+      "kind": "function",
+      "owner": null,
+      "name": "FindChild",
+      "signature": "FindChild(path)",
+      "params": [
+        {
+          "name": "path",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ClientUIBaseControl"
+        }
+      ],
+      "doc": "按路径查找子控件",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "SetActive",
+      "kind": "function",
+      "owner": null,
+      "name": "SetActive",
+      "signature": "SetActive(active)",
+      "params": [
+        {
+          "name": "active",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置激活状态；关闭后控件不可见且挂载脚本逻辑停止运行。",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "SetVisible",
+      "kind": "function",
+      "owner": null,
+      "name": "SetVisible",
+      "signature": "SetVisible(visible)",
+      "params": [
+        {
+          "name": "visible",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "仅设置可见性，不改变激活状态，也不停止脚本逻辑",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "GetSiblingIndex",
+      "kind": "function",
+      "owner": null,
+      "name": "GetSiblingIndex",
+      "signature": "GetSiblingIndex()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "integer"
+        }
+      ],
+      "doc": "获取同级排序索引；返回值范围为 0 到父控件的子控件数量减一",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "SetSiblingIndex",
+      "kind": "function",
+      "owner": null,
+      "name": "SetSiblingIndex",
+      "signature": "SetSiblingIndex(index)",
+      "params": [
+        {
+          "name": "index",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "设置同级排序索引；index 范围为 0 到父控件的子控件数量减一；数值越大通常越靠后、显示越靠上",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "SetAsFirstSibling",
+      "kind": "function",
+      "owner": null,
+      "name": "SetAsFirstSibling",
+      "signature": "SetAsFirstSibling()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "移到同级首位",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "SetAsLastSibling",
+      "kind": "function",
+      "owner": null,
+      "name": "SetAsLastSibling",
+      "signature": "SetAsLastSibling()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean"
+        }
+      ],
+      "doc": "移到同级末位",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(2)层级与可见性"
+      ]
+    },
+    {
+      "id": "GetAnchoredPosition",
+      "kind": "function",
+      "owner": null,
+      "name": "GetAnchoredPosition",
+      "signature": "GetAnchoredPosition()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "x"
+        },
+        {
+          "name": null,
+          "type": "y"
+        }
+      ],
+      "doc": "无父层级时，以画布左下为原点获取位置；存在父层级时，获取与父层级中心的相对偏移。",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "SetAnchoredPosition",
+      "kind": "function",
+      "owner": null,
+      "name": "SetAnchoredPosition",
+      "signature": "SetAnchoredPosition(x, y)",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "无父层级时，以画布左下为原点设置位置；存在父层级时，设置与父层级中心的相对偏移。",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "GetSizeDelta",
+      "kind": "function",
+      "owner": null,
+      "name": "GetSizeDelta",
+      "signature": "GetSizeDelta()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "x"
+        },
+        {
+          "name": null,
+          "type": "y"
+        }
+      ],
+      "doc": "获取大小",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "SetSizeDelta",
+      "kind": "function",
+      "owner": null,
+      "name": "SetSizeDelta",
+      "signature": "SetSizeDelta(x, y)",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置大小",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "GetAnchorMin",
+      "kind": "function",
+      "owner": null,
+      "name": "GetAnchorMin",
+      "signature": "GetAnchorMin()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "x"
+        },
+        {
+          "name": null,
+          "type": "y"
+        }
+      ],
+      "doc": "获取最小锚点",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "SetAnchorMin",
+      "kind": "function",
+      "owner": null,
+      "name": "SetAnchorMin",
+      "signature": "SetAnchorMin(x, y)",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置最小锚点",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "GetAnchorMax",
+      "kind": "function",
+      "owner": null,
+      "name": "GetAnchorMax",
+      "signature": "GetAnchorMax()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "x"
+        },
+        {
+          "name": null,
+          "type": "y"
+        }
+      ],
+      "doc": "获取最大锚点",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "SetAnchorMax",
+      "kind": "function",
+      "owner": null,
+      "name": "SetAnchorMax",
+      "signature": "SetAnchorMax(x, y)",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置最大锚点",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "GetPivot",
+      "kind": "function",
+      "owner": null,
+      "name": "GetPivot",
+      "signature": "GetPivot()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "x"
+        },
+        {
+          "name": null,
+          "type": "y"
+        }
+      ],
+      "doc": "获取中心",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "SetPivot",
+      "kind": "function",
+      "owner": null,
+      "name": "SetPivot",
+      "signature": "SetPivot(x, y)",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置中心",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "GetLocalScale",
+      "kind": "function",
+      "owner": null,
+      "name": "GetLocalScale",
+      "signature": "GetLocalScale()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "x"
+        },
+        {
+          "name": null,
+          "type": "y"
+        },
+        {
+          "name": null,
+          "type": "z"
+        }
+      ],
+      "doc": "获取缩放",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "SetLocalScale",
+      "kind": "function",
+      "owner": null,
+      "name": "SetLocalScale",
+      "signature": "SetLocalScale(x, y, z)",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "z",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置缩放",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "GetLocalRotation",
+      "kind": "function",
+      "owner": null,
+      "name": "GetLocalRotation",
+      "signature": "GetLocalRotation()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "x"
+        },
+        {
+          "name": null,
+          "type": "y"
+        },
+        {
+          "name": null,
+          "type": "z"
+        }
+      ],
+      "doc": "获取旋转",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "SetLocalRotation",
+      "kind": "function",
+      "owner": null,
+      "name": "SetLocalRotation",
+      "signature": "SetLocalRotation(x, y, z)",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "z",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置旋转",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(3)布局与变换"
+      ]
+    },
+    {
+      "id": "GetScriptByPath",
+      "kind": "function",
+      "owner": null,
+      "name": "GetScriptByPath",
+      "signature": "GetScriptByPath(scriptPath)",
+      "params": [
+        {
+          "name": "scriptPath",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Script"
+        }
+      ],
+      "doc": "按路径获取挂载脚本",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(4)脚本访问"
+      ]
+    },
+    {
+      "id": "GetScript",
+      "kind": "function",
+      "owner": null,
+      "name": "GetScript",
+      "signature": "GetScript(scriptMappingId)",
+      "params": [
+        {
+          "name": "scriptMappingId",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Script"
+        }
+      ],
+      "doc": "按脚本映射ID获取脚本",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(4)脚本访问"
+      ]
+    },
+    {
+      "id": "GetScripts",
+      "kind": "function",
+      "owner": null,
+      "name": "GetScripts",
+      "signature": "GetScripts()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "Script[]"
+        }
+      ],
+      "doc": "获取控件上全部脚本",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(4)脚本访问"
+      ]
+    },
+    {
+      "id": "AddKeyEventListener",
+      "kind": "function",
+      "owner": null,
+      "name": "AddKeyEventListener",
+      "signature": "AddKeyEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "注册指定按键事件监听；回调返回 boolean ；移除单个监听时需保留该回调引用。同一个容器中，如果交互按键事件被lua回调响应，并标记为已处理，容器内的其他按键不会也响应此次按键事件",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(5)键鼠/手柄按键事件"
+      ]
+    },
+    {
+      "id": "RemoveKeyEventListener",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveKeyEventListener",
+      "signature": "RemoveKeyEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定按键事件和回调的监听；回调必须与注册时的引用相同",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(5)键鼠/手柄按键事件"
+      ]
+    },
+    {
+      "id": "RemoveKeyEventListeners",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveKeyEventListeners",
+      "signature": "RemoveKeyEventListeners(eventType)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定按键事件的全部监听",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(5)键鼠/手柄按键事件"
+      ]
+    },
+    {
+      "id": "RemoveAllKeyEventListeners",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveAllKeyEventListeners",
+      "signature": "RemoveAllKeyEventListeners()",
+      "params": [],
+      "returns": [],
+      "doc": "移除全部按键事件监听",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(5)键鼠/手柄按键事件"
+      ]
+    },
+    {
+      "id": "AddNavigationEventListener",
+      "kind": "function",
+      "owner": null,
+      "name": "AddNavigationEventListener",
+      "signature": "AddNavigationEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "注册指定手柄导航事件监听",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(6)手柄导航事件"
+      ]
+    },
+    {
+      "id": "RemoveNavigationEventListener",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveNavigationEventListener",
+      "signature": "RemoveNavigationEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定手柄导航事件和回调的监听",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(6)手柄导航事件"
+      ]
+    },
+    {
+      "id": "RemoveNavigationEventListeners",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveNavigationEventListeners",
+      "signature": "RemoveNavigationEventListeners(eventType)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定手柄导航事件的全部监听",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(6)手柄导航事件"
+      ]
+    },
+    {
+      "id": "RemoveAllNavigationEventListeners",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveAllNavigationEventListeners",
+      "signature": "RemoveAllNavigationEventListeners()",
+      "params": [],
+      "returns": [],
+      "doc": "移除全部手柄导航事件监听",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(6)手柄导航事件"
+      ]
+    },
+    {
+      "id": "SetControllerNavigation",
+      "kind": "function",
+      "owner": null,
+      "name": "SetControllerNavigation",
+      "signature": "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+      "params": [
+        {
+          "name": "navigationDir",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "navigationMode",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "navigationTarget",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置指定方向的导航模式和目标控件；目标可以为 nil",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(7)手柄导航配置"
+      ]
+    },
+    {
+      "id": "GetControllerNavigation",
+      "kind": "function",
+      "owner": null,
+      "name": "GetControllerNavigation",
+      "signature": "GetControllerNavigation(navigationDir)",
+      "params": [
+        {
+          "name": "navigationDir",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "navigationMode"
+        },
+        {
+          "name": null,
+          "type": "navigationTarget"
+        }
+      ],
+      "doc": "获取指定方向的导航模式和目标控件",
+      "class": "ClientUIBaseControl",
+      "section": [
+        "具体介绍",
+        "ClientUIBaseControl",
+        "(7)手柄导航配置"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.imageSource",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "imageSource",
+      "type": "ImageSource",
+      "access": "readonly",
+      "doc": "图片来源",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.imageId",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "imageId",
+      "type": "integer",
+      "access": "readonly",
+      "doc": "图片 ID",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.imageColor",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "imageColor",
+      "type": "ColorValue",
+      "access": "readwrite",
+      "doc": "图片颜色、Tweenable",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.imageType",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "imageType",
+      "type": "ImageType",
+      "access": "readwrite",
+      "doc": "基础或拉伸类型",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.enableMask",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "enableMask",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否启用遮罩",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.enableSoftEdge",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "enableSoftEdge",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否启用边缘羽化",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.softEdgeMode",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "softEdgeMode",
+      "type": "ImageMaskSoftEdgeMode",
+      "access": "readwrite",
+      "doc": "边缘羽化模式",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.softEdgeWidthX",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "softEdgeWidthX",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "水平边缘羽化宽度、Tweenable",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.softEdgeWidthY",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "softEdgeWidthY",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "垂直边缘羽化宽度、Tweenable",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.horizontalSoftRange",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "horizontalSoftRange",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "水平边缘羽化范围、Tweenable",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.verticalSoftRange",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "verticalSoftRange",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "垂直边缘羽化范围、Tweenable",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.reverseMaskArea",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "reverseMaskArea",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否反转遮罩区域",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.fillType",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "fillType",
+      "type": "ImageFillType",
+      "access": "readwrite",
+      "doc": "当前填充方式",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.fillHorizontalType",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "fillHorizontalType",
+      "type": "ImageFillHorizontalType",
+      "access": "readwrite",
+      "doc": "水平填充方向",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.fillVerticalType",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "fillVerticalType",
+      "type": "ImageFillVerticalType",
+      "access": "readwrite",
+      "doc": "垂直填充方向",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.fillRadial90Type",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "fillRadial90Type",
+      "type": "ImageFillRadial90Type",
+      "access": "readwrite",
+      "doc": "90度环绕起点",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.fillRadialType",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "fillRadialType",
+      "type": "ImageFillRadialType",
+      "access": "readwrite",
+      "doc": "180度环绕和 360度环绕的起点",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIImageControl.fillAmount",
+      "kind": "field",
+      "owner": "ClientUIImageControl",
+      "name": "fillAmount",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "进度",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "SetImage",
+      "kind": "function",
+      "owner": null,
+      "name": "SetImage",
+      "signature": "SetImage(imageSource, imageId)",
+      "params": [
+        {
+          "name": "imageSource",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "imageId",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置图片来源与图片 ID",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SetSoftEdgeWidth",
+      "kind": "function",
+      "owner": null,
+      "name": "SetSoftEdgeWidth",
+      "signature": "SetSoftEdgeWidth(widthX, widthY)",
+      "params": [
+        {
+          "name": "widthX",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "widthY",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置水平与垂直边缘羽化宽度",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SetFillUnused",
+      "kind": "function",
+      "owner": null,
+      "name": "SetFillUnused",
+      "signature": "SetFillUnused()",
+      "params": [],
+      "returns": [],
+      "doc": "设置为不使用填充",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SetFillHorizontal",
+      "kind": "function",
+      "owner": null,
+      "name": "SetFillHorizontal",
+      "signature": "SetFillHorizontal(fillHorizontalType, fillAmount)",
+      "params": [
+        {
+          "name": "fillHorizontalType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "fillAmount",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置水平填充",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SetFillVertical",
+      "kind": "function",
+      "owner": null,
+      "name": "SetFillVertical",
+      "signature": "SetFillVertical(fillVerticalType, fillAmount)",
+      "params": [
+        {
+          "name": "fillVerticalType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "fillAmount",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置垂直填充",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SetFillRadial90",
+      "kind": "function",
+      "owner": null,
+      "name": "SetFillRadial90",
+      "signature": "SetFillRadial90(fillRadial90Type, fillAmount)",
+      "params": [
+        {
+          "name": "fillRadial90Type",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "fillAmount",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置 90度环绕填充",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SetFillRadial180",
+      "kind": "function",
+      "owner": null,
+      "name": "SetFillRadial180",
+      "signature": "SetFillRadial180(fillRadialType, fillAmount)",
+      "params": [
+        {
+          "name": "fillRadialType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "fillAmount",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置 180度环绕填充",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SetFillRadial360",
+      "kind": "function",
+      "owner": null,
+      "name": "SetFillRadial360",
+      "signature": "SetFillRadial360(fillRadialType, fillAmount)",
+      "params": [
+        {
+          "name": "fillRadialType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "fillAmount",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "设置 360度环绕填充",
+      "class": "ClientUIImageControl",
+      "section": [
+        "具体介绍",
+        "ClientUIImageControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.text",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "text",
+      "type": "string",
+      "access": "readwrite",
+      "doc": "显示文本",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.fontSize",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "fontSize",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "字号，Tweenable",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.fontColor",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "fontColor",
+      "type": "ColorValue",
+      "access": "readwrite",
+      "doc": "字色，Tweenable",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.bgColor",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "bgColor",
+      "type": "ColorValue",
+      "access": "readwrite",
+      "doc": "背景色，Tweenable",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.enableOutline",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "enableOutline",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否启用描边",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.outlineColor",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "outlineColor",
+      "type": "ColorValue",
+      "access": "readwrite",
+      "doc": "描边色，Tweenable",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.horizontalAlignment",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "horizontalAlignment",
+      "type": "TextHorizontalAlignment",
+      "access": "readwrite",
+      "doc": "水平对齐",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.verticalAlignment",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "verticalAlignment",
+      "type": "TextVerticalAlignment",
+      "access": "readwrite",
+      "doc": "垂直对齐",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.adaptiveFontSize",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "adaptiveFontSize",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "字号自适应",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextBoxControl.minimumFontSize",
+      "kind": "field",
+      "owner": "ClientUITextBoxControl",
+      "name": "minimumFontSize",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "字号自适应的最小字号，Tweenable",
+      "class": "ClientUITextBoxControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextBoxControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.interactable",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "interactable",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否可交互；与 showScrollBar 同时为 false 时，手柄无法滚动文本视窗",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.showScrollBar",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "showScrollBar",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否显示滚动条",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.text",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "text",
+      "type": "string",
+      "access": "readwrite",
+      "doc": "显示文本",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.fontSize",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "fontSize",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "字号，Tweenable",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.fontColor",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "fontColor",
+      "type": "ColorValue",
+      "access": "readwrite",
+      "doc": "字色，Tweenable",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.bgColor",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "bgColor",
+      "type": "ColorValue",
+      "access": "readwrite",
+      "doc": "背景色，Tweenable",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.enableOutline",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "enableOutline",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否启用描边",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.outlineColor",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "outlineColor",
+      "type": "ColorValue",
+      "access": "readwrite",
+      "doc": "描边色，Tweenable",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.horizontalAlignment",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "horizontalAlignment",
+      "type": "TextHorizontalAlignment",
+      "access": "readwrite",
+      "doc": "水平对齐",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.verticalAlignment",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "verticalAlignment",
+      "type": "TextVerticalAlignment",
+      "access": "readwrite",
+      "doc": "垂直对齐",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.adaptiveFontSize",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "adaptiveFontSize",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "字号自适应",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUITextWindowControl.minimumFontSize",
+      "kind": "field",
+      "owner": "ClientUITextWindowControl",
+      "name": "minimumFontSize",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "字号自适应的最小字号，Tweenable",
+      "class": "ClientUITextWindowControl",
+      "section": [
+        "具体介绍",
+        "ClientUITextWindowControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIPresetButtonControl.interactable",
+      "kind": "field",
+      "owner": "ClientUIPresetButtonControl",
+      "name": "interactable",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否可交互",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIPresetButtonControl.clickAudioId",
+      "kind": "field",
+      "owner": "ClientUIPresetButtonControl",
+      "name": "clickAudioId",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "点击音效 ID",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIPresetButtonControl.raycastTarget",
+      "kind": "field",
+      "owner": "ClientUIPresetButtonControl",
+      "name": "raycastTarget",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "可被光标射线检测",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "AddCursorEventListener",
+      "kind": "function",
+      "owner": null,
+      "name": "AddCursorEventListener",
+      "signature": "AddCursorEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "注册指定光标事件监听；回调接收 CursorEventData",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "RemoveCursorEventListener",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveCursorEventListener",
+      "signature": "RemoveCursorEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定光标事件和回调的监听",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "RemoveCursorEventListeners",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveCursorEventListeners",
+      "signature": "RemoveCursorEventListeners(eventType)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定光标事件的全部监听",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "RemoveAllCursorEventListeners",
+      "kind": "function",
+      "owner": null,
+      "name": "RemoveAllCursorEventListeners",
+      "signature": "RemoveAllCursorEventListeners()",
+      "params": [],
+      "returns": [],
+      "doc": "移除全部光标事件监听",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "SimulateCursorClick",
+      "kind": "function",
+      "owner": null,
+      "name": "SimulateCursorClick",
+      "signature": "SimulateCursorClick()",
+      "params": [],
+      "returns": [],
+      "doc": "按顺序模拟 CursorDown 、 CursorUp 与 CursorClick",
+      "class": "ClientUIPresetButtonControl",
+      "section": [
+        "具体介绍",
+        "ClientUIPresetButtonControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUICursorEventAreaControl.raycastTarget",
+      "kind": "field",
+      "owner": "ClientUICursorEventAreaControl",
+      "name": "raycastTarget",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "可被光标射线检测",
+      "class": "ClientUICursorEventAreaControl",
+      "section": [
+        "具体介绍",
+        "ClientUICursorEventAreaControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "CursorEventData.dragging",
+      "kind": "field",
+      "owner": "CursorEventData",
+      "name": "dragging",
+      "type": "boolean",
+      "access": "readonly",
+      "doc": "当前是否在拖拽",
+      "class": "CursorEventData",
+      "section": [
+        "具体介绍",
+        "CursorEventData",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "CursorEventData.touchId",
+      "kind": "field",
+      "owner": "CursorEventData",
+      "name": "touchId",
+      "type": "integer",
+      "access": "readonly",
+      "doc": "触点 ID",
+      "class": "CursorEventData",
+      "section": [
+        "具体介绍",
+        "CursorEventData",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "CursorEventData:GetUIPos",
+      "kind": "method",
+      "owner": "CursorEventData",
+      "name": "GetUIPos",
+      "signature": "CursorEventData:GetUIPos()",
+      "params": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "doc": "以画布左下角为原点，获取当前屏幕 UI 坐标。坐标比例和布局坐标一致。",
+      "class": "CursorEventData",
+      "section": [
+        "具体介绍",
+        "CursorEventData",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "CursorEventData:GetPressUIPos",
+      "kind": "method",
+      "owner": "CursorEventData",
+      "name": "GetPressUIPos",
+      "signature": "CursorEventData:GetPressUIPos()",
+      "params": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "doc": "获取按下时的屏幕 UI 坐标",
+      "class": "CursorEventData",
+      "section": [
+        "具体介绍",
+        "CursorEventData",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "CursorEventData:GetUIPosDelta",
+      "kind": "method",
+      "owner": "CursorEventData",
+      "name": "GetUIPosDelta",
+      "signature": "CursorEventData:GetUIPosDelta()",
+      "params": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "doc": "获取本次事件的屏幕 UI 位移",
+      "class": "CursorEventData",
+      "section": [
+        "具体介绍",
+        "CursorEventData",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.itemCount",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "itemCount",
+      "type": "integer",
+      "access": "readonly",
+      "doc": "列表项数量",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.itemPrefabIndex",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "itemPrefabIndex",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "列表项控件模板索引",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.raycastTarget",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "raycastTarget",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "可被光标射线检测",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.showScrollBar",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "showScrollBar",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否显示滚动条",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.interactable",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "interactable",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否可交互",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.scrollDirection",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "scrollDirection",
+      "type": "ScrollDirection",
+      "access": "readonly",
+      "doc": "滚动方向",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.layoutConstraint",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "layoutConstraint",
+      "type": "ScrollLayoutConstraint",
+      "access": "readonly",
+      "doc": "列表项布局约束",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.layoutConstraintFixedCount",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "layoutConstraintFixedCount",
+      "type": "number",
+      "access": "readonly",
+      "doc": "固定布局时每行或每列的列表项数量",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIGridScrollerControl.scrollProgress",
+      "kind": "field",
+      "owner": "ClientUIGridScrollerControl",
+      "name": "scrollProgress",
+      "type": "number",
+      "access": "readwrite",
+      "doc": "滚动进度、Tweenable",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "RefreshItems",
+      "kind": "function",
+      "owner": null,
+      "name": "RefreshItems",
+      "signature": "RefreshItems(itemCount, refreshCallback)",
+      "params": [
+        {
+          "name": "itemCount",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "refreshCallback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "刷新列表项并逐项调用回调；刷新回调形式为 fun(control: ClientUIBaseControl, index: integer) ，参数依次为当前列表项控件和列表项索引",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "GetItemIndex",
+      "kind": "function",
+      "owner": null,
+      "name": "GetItemIndex",
+      "signature": "GetItemIndex(control)",
+      "params": [
+        {
+          "name": "control",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "integer"
+        }
+      ],
+      "doc": "获取列表项控件的索引",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "GetItemSize",
+      "kind": "function",
+      "owner": null,
+      "name": "GetItemSize",
+      "signature": "GetItemSize()",
+      "params": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "doc": "获取列表项宽度与高度",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "GetItemSpacing",
+      "kind": "function",
+      "owner": null,
+      "name": "GetItemSpacing",
+      "signature": "GetItemSpacing()",
+      "params": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "doc": "获取列表项的水平与垂直间距",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "GetPadding",
+      "kind": "function",
+      "owner": null,
+      "name": "GetPadding",
+      "signature": "GetPadding()",
+      "params": [],
+      "returns": [
+        {
+          "name": "top",
+          "type": "number"
+        },
+        {
+          "name": "bottom",
+          "type": "number"
+        },
+        {
+          "name": "left",
+          "type": "number"
+        },
+        {
+          "name": "right",
+          "type": "number"
+        }
+      ],
+      "doc": "获取内容区域的上、下、左、右内边距",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ScrollToItemAt",
+      "kind": "function",
+      "owner": null,
+      "name": "ScrollToItemAt",
+      "signature": "ScrollToItemAt(index, scrollAlignType)",
+      "params": [
+        {
+          "name": "index",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "scrollAlignType",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "滚动到索引为 index 的列表项，并按 scrollAlignType 对齐",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "GetContentLength",
+      "kind": "function",
+      "owner": null,
+      "name": "GetContentLength",
+      "signature": "GetContentLength()",
+      "params": [],
+      "returns": [
+        {
+          "name": null,
+          "type": "number"
+        }
+      ],
+      "doc": "获取滚动内容在滚动方向上的长度",
+      "class": "ClientUIGridScrollerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIGridScrollerControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUIKeyHintControl.keyboardKeyCode",
+      "kind": "field",
+      "owner": "ClientUIKeyHintControl",
+      "name": "keyboardKeyCode",
+      "type": "KeyboardKeyCode",
+      "access": "readwrite",
+      "doc": "键鼠按键枚举值",
+      "class": "ClientUIKeyHintControl",
+      "section": [
+        "具体介绍",
+        "ClientUIKeyHintControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIKeyHintControl.controllerKeyCode",
+      "kind": "field",
+      "owner": "ClientUIKeyHintControl",
+      "name": "controllerKeyCode",
+      "type": "ControllerKeyCode",
+      "access": "readwrite",
+      "doc": "手柄按键枚举值",
+      "class": "ClientUIKeyHintControl",
+      "section": [
+        "具体介绍",
+        "ClientUIKeyHintControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIAnimationControl.animationId",
+      "kind": "field",
+      "owner": "ClientUIAnimationControl",
+      "name": "animationId",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "动效 ID",
+      "class": "ClientUIAnimationControl",
+      "section": [
+        "具体介绍",
+        "ClientUIAnimationControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIAnimationControl.playSoundEffect",
+      "kind": "field",
+      "owner": "ClientUIAnimationControl",
+      "name": "playSoundEffect",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否播放动效音效",
+      "class": "ClientUIAnimationControl",
+      "section": [
+        "具体介绍",
+        "ClientUIAnimationControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIAnimationControl.layer",
+      "kind": "field",
+      "owner": "ClientUIAnimationControl",
+      "name": "layer",
+      "type": "UIAnimationLayer",
+      "access": "readwrite",
+      "doc": "动效层级",
+      "class": "ClientUIAnimationControl",
+      "section": [
+        "具体介绍",
+        "ClientUIAnimationControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "PlayAnimation",
+      "kind": "function",
+      "owner": null,
+      "name": "PlayAnimation",
+      "signature": "PlayAnimation()",
+      "params": [],
+      "returns": [],
+      "doc": "播放界面动效",
+      "class": "ClientUIAnimationControl",
+      "section": [
+        "具体介绍",
+        "ClientUIAnimationControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "StopAnimation",
+      "kind": "function",
+      "owner": null,
+      "name": "StopAnimation",
+      "signature": "StopAnimation()",
+      "params": [],
+      "returns": [],
+      "doc": "停止界面动效",
+      "class": "ClientUIAnimationControl",
+      "section": [
+        "具体介绍",
+        "ClientUIAnimationControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUIFullscreenAnimationControl.animationId",
+      "kind": "field",
+      "owner": "ClientUIFullscreenAnimationControl",
+      "name": "animationId",
+      "type": "integer",
+      "access": "readwrite",
+      "doc": "动效 ID",
+      "class": "ClientUIFullscreenAnimationControl",
+      "section": [
+        "具体介绍",
+        "ClientUIFullscreenAnimationControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIFullscreenAnimationControl.playSoundEffect",
+      "kind": "field",
+      "owner": "ClientUIFullscreenAnimationControl",
+      "name": "playSoundEffect",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否播放动效音效",
+      "class": "ClientUIFullscreenAnimationControl",
+      "section": [
+        "具体介绍",
+        "ClientUIFullscreenAnimationControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIContainerControl.isolateNavigation",
+      "kind": "field",
+      "owner": "ClientUIContainerControl",
+      "name": "isolateNavigation",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否隔离手柄导航",
+      "class": "ClientUIContainerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIContainerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIContainerControl.disableKeyEventPassthrough",
+      "kind": "field",
+      "owner": "ClientUIContainerControl",
+      "name": "disableKeyEventPassthrough",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否屏蔽按键事件穿透",
+      "class": "ClientUIContainerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIContainerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIContainerControl.disableCursorEventPassthrough",
+      "kind": "field",
+      "owner": "ClientUIContainerControl",
+      "name": "disableCursorEventPassthrough",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否屏蔽区域内点击事件穿透",
+      "class": "ClientUIContainerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIContainerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIContainerControl.showCursor",
+      "kind": "field",
+      "owner": "ClientUIContainerControl",
+      "name": "showCursor",
+      "type": "boolean",
+      "access": "readwrite",
+      "doc": "是否显示常驻光标；CursorEvent相关方法都需设置该参数为真后才可正常使用",
+      "class": "ClientUIContainerControl",
+      "section": [
+        "具体介绍",
+        "ClientUIContainerControl",
+        "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUIReferenceControl.referencedPrefabIndex",
+      "kind": "field",
+      "owner": "ClientUIReferenceControl",
+      "name": "referencedPrefabIndex",
+      "type": "integer",
+      "access": "readonly",
+      "doc": "引用控件模板索引",
+      "class": "ClientUIReferenceControl",
+      "section": [
+        "具体介绍",
+        "ClientUIReferenceControl",
+        "(1)字段"
+      ]
+    }
+  ],
+  "enums": {
+    "EaseType": [
+      {
+        "name": "Linear",
+        "desc": "线性",
+        "extra": null
+      },
+      {
+        "name": "InSine",
+        "desc": "正弦缓入",
+        "extra": null
+      },
+      {
+        "name": "OutSine",
+        "desc": "正弦缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutSine",
+        "desc": "正弦缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InQuad",
+        "desc": "二次缓入",
+        "extra": null
+      },
+      {
+        "name": "OutQuad",
+        "desc": "二次缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutQuad",
+        "desc": "二次缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InCubic",
+        "desc": "三次缓入",
+        "extra": null
+      },
+      {
+        "name": "OutCubic",
+        "desc": "三次缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutCubic",
+        "desc": "三次缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InQuart",
+        "desc": "四次缓入",
+        "extra": null
+      },
+      {
+        "name": "OutQuart",
+        "desc": "四次缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutQuart",
+        "desc": "四次缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InQuint",
+        "desc": "五次缓入",
+        "extra": null
+      },
+      {
+        "name": "OutQuint",
+        "desc": "五次缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutQuint",
+        "desc": "五次缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InExpo",
+        "desc": "指数缓入",
+        "extra": null
+      },
+      {
+        "name": "OutExpo",
+        "desc": "指数缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutExpo",
+        "desc": "指数缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InCirc",
+        "desc": "圆形缓入",
+        "extra": null
+      },
+      {
+        "name": "OutCirc",
+        "desc": "圆形缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutCirc",
+        "desc": "圆形缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InBack",
+        "desc": "回弹缓入",
+        "extra": null
+      },
+      {
+        "name": "OutBack",
+        "desc": "回弹缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutBack",
+        "desc": "回弹缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InElastic",
+        "desc": "弹性缓入",
+        "extra": null
+      },
+      {
+        "name": "OutElastic",
+        "desc": "弹性缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutElastic",
+        "desc": "弹性缓入缓出",
+        "extra": null
+      },
+      {
+        "name": "InBounce",
+        "desc": "弹跳缓入",
+        "extra": null
+      },
+      {
+        "name": "OutBounce",
+        "desc": "弹跳缓出",
+        "extra": null
+      },
+      {
+        "name": "InOutBounce",
+        "desc": "弹跳缓入缓出",
+        "extra": null
+      }
+    ],
+    "CustomVariableEntityType": [
+      {
+        "name": "Level",
+        "desc": "关卡",
+        "extra": null
+      },
+      {
+        "name": "PlayerSelf",
+        "desc": "玩家自身",
+        "extra": null
+      },
+      {
+        "name": "AvatarSelf",
+        "desc": "角色自身",
+        "extra": null
+      }
+    ],
+    "Device": [
+      {
+        "name": "KeyboardAndMouse",
+        "desc": "键鼠",
+        "extra": null
+      },
+      {
+        "name": "Mobile",
+        "desc": "移动端触屏",
+        "extra": null
+      },
+      {
+        "name": "Controller",
+        "desc": "主机手柄",
+        "extra": null
+      },
+      {
+        "name": "MobileController",
+        "desc": "移动端手柄",
+        "extra": null
+      }
+    ],
+    "StageMode": [
+      {
+        "name": "Beyond",
+        "desc": "超限模式",
+        "extra": null
+      },
+      {
+        "name": "Classic",
+        "desc": "经典模式",
+        "extra": null
+      }
+    ],
+    "LanguageType": [
+      {
+        "name": "LanguageNone",
+        "desc": "未指定",
+        "extra": null
+      },
+      {
+        "name": "LanguageEng",
+        "desc": "英语",
+        "extra": null
+      },
+      {
+        "name": "LanguageChs",
+        "desc": "简体中文",
+        "extra": null
+      },
+      {
+        "name": "LanguageCht",
+        "desc": "繁体中文",
+        "extra": null
+      },
+      {
+        "name": "LanguageFra",
+        "desc": "法语",
+        "extra": null
+      },
+      {
+        "name": "LanguageDeu",
+        "desc": "德语",
+        "extra": null
+      },
+      {
+        "name": "LanguageSpa",
+        "desc": "西班牙语",
+        "extra": null
+      },
+      {
+        "name": "LanguagePor",
+        "desc": "葡萄牙语",
+        "extra": null
+      },
+      {
+        "name": "LanguageRus",
+        "desc": "俄语",
+        "extra": null
+      },
+      {
+        "name": "LanguageJpn",
+        "desc": "日语",
+        "extra": null
+      },
+      {
+        "name": "LanguageKor",
+        "desc": "韩语",
+        "extra": null
+      },
+      {
+        "name": "LanguageTha",
+        "desc": "泰语",
+        "extra": null
+      },
+      {
+        "name": "LanguageVie",
+        "desc": "越南语",
+        "extra": null
+      },
+      {
+        "name": "LanguageInd",
+        "desc": "印度尼西亚语",
+        "extra": null
+      },
+      {
+        "name": "LanguageTur",
+        "desc": "土耳其语",
+        "extra": null
+      },
+      {
+        "name": "LanguageIta",
+        "desc": "意大利语",
+        "extra": null
+      }
+    ],
+    "ParamType": [
+      {
+        "name": "Entity",
+        "desc": "实体",
+        "extra": null
+      },
+      {
+        "name": "EntityList",
+        "desc": "实体列表",
+        "extra": null
+      },
+      {
+        "name": "Int",
+        "desc": "整数",
+        "extra": null
+      },
+      {
+        "name": "IntList",
+        "desc": "整数列表",
+        "extra": null
+      },
+      {
+        "name": "Bool",
+        "desc": "布尔值",
+        "extra": null
+      },
+      {
+        "name": "BoolList",
+        "desc": "布尔值列表",
+        "extra": null
+      },
+      {
+        "name": "Float",
+        "desc": "浮点数",
+        "extra": null
+      },
+      {
+        "name": "FloatList",
+        "desc": "浮点数列表",
+        "extra": null
+      },
+      {
+        "name": "String",
+        "desc": "字符串",
+        "extra": null
+      },
+      {
+        "name": "StringList",
+        "desc": "字符串列表",
+        "extra": null
+      },
+      {
+        "name": "Vector3",
+        "desc": "三维向量",
+        "extra": null
+      },
+      {
+        "name": "Vector3List",
+        "desc": "三维向量列表",
+        "extra": null
+      },
+      {
+        "name": "Guid",
+        "desc": "GUID",
+        "extra": null
+      },
+      {
+        "name": "GuidList",
+        "desc": "GUID 列表",
+        "extra": null
+      },
+      {
+        "name": "ConfigId",
+        "desc": "配置 ID",
+        "extra": null
+      },
+      {
+        "name": "PrefabId",
+        "desc": "元件 ID",
+        "extra": null
+      },
+      {
+        "name": "ConfigIdList",
+        "desc": "配置 ID 列表",
+        "extra": null
+      },
+      {
+        "name": "PrefabIdList",
+        "desc": "元件 ID 列表",
+        "extra": null
+      }
+    ],
+    "CursorEventType": [
+      {
+        "name": "CursorDown",
+        "desc": "光标按下",
+        "extra": null
+      },
+      {
+        "name": "CursorUp",
+        "desc": "光标抬起",
+        "extra": null
+      },
+      {
+        "name": "CursorEnter",
+        "desc": "光标进入检测区域",
+        "extra": null
+      },
+      {
+        "name": "CursorExit",
+        "desc": "光标离开检测区域",
+        "extra": null
+      },
+      {
+        "name": "CursorDrag",
+        "desc": "光标拖拽",
+        "extra": null
+      },
+      {
+        "name": "CursorBeginDrag",
+        "desc": "开始拖拽",
+        "extra": null
+      },
+      {
+        "name": "CursorEndDrag",
+        "desc": "结束拖拽",
+        "extra": null
+      },
+      {
+        "name": "CursorClick",
+        "desc": "完成点击",
+        "extra": null
+      }
+    ],
+    "ScrollDirection": [
+      {
+        "name": "Horizontal",
+        "desc": "水平滚动",
+        "extra": null
+      },
+      {
+        "name": "Vertical",
+        "desc": "垂直滚动",
+        "extra": null
+      }
+    ],
+    "ScrollLayoutConstraint": [
+      {
+        "name": "AutoWrap",
+        "desc": "自动换行布局",
+        "extra": null
+      },
+      {
+        "name": "Fixed",
+        "desc": "固定行数或列数布局",
+        "extra": null
+      }
+    ],
+    "ScrollAlignType": [
+      {
+        "name": "Bottom",
+        "desc": "底部对齐",
+        "extra": null
+      },
+      {
+        "name": "Center",
+        "desc": "居中对齐",
+        "extra": null
+      },
+      {
+        "name": "Top",
+        "desc": "顶部对齐",
+        "extra": null
+      }
+    ],
+    "ControllerNavigationDir": [
+      {
+        "name": "Up",
+        "desc": "向上",
+        "extra": null
+      },
+      {
+        "name": "Down",
+        "desc": "向下",
+        "extra": null
+      },
+      {
+        "name": "Left",
+        "desc": "向左",
+        "extra": null
+      },
+      {
+        "name": "Right",
+        "desc": "向右",
+        "extra": null
+      }
+    ],
+    "ControllerNavigationEventType": [
+      {
+        "name": "Confirm",
+        "desc": "确认",
+        "extra": null
+      },
+      {
+        "name": "Cancel",
+        "desc": "取消",
+        "extra": null
+      },
+      {
+        "name": "Focus",
+        "desc": "进入聚焦",
+        "extra": null
+      },
+      {
+        "name": "LostFocus",
+        "desc": "退出聚焦",
+        "extra": null
+      },
+      {
+        "name": "RightStickUp",
+        "desc": "右摇杆向上",
+        "extra": null
+      },
+      {
+        "name": "RightStickDown",
+        "desc": "右摇杆向下",
+        "extra": null
+      },
+      {
+        "name": "RightStickRight",
+        "desc": "右摇杆向右",
+        "extra": null
+      },
+      {
+        "name": "RightStickLeft",
+        "desc": "右摇杆向左",
+        "extra": null
+      },
+      {
+        "name": "LeftStickUp",
+        "desc": "左摇杆向上",
+        "extra": null
+      },
+      {
+        "name": "LeftStickDown",
+        "desc": "左摇杆向下",
+        "extra": null
+      },
+      {
+        "name": "LeftStickRight",
+        "desc": "左摇杆向右",
+        "extra": null
+      },
+      {
+        "name": "LeftStickLeft",
+        "desc": "左摇杆向左",
+        "extra": null
+      }
+    ],
+    "ControllerNavigationMode": [
+      {
+        "name": "None",
+        "desc": "无导航",
+        "extra": null
+      },
+      {
+        "name": "NearestControl",
+        "desc": "导航至最近控件",
+        "extra": null
+      },
+      {
+        "name": "Specified",
+        "desc": "导航至指定控件",
+        "extra": null
+      }
+    ],
+    "TextHorizontalAlignment": [
+      {
+        "name": "Left",
+        "desc": "左对齐",
+        "extra": null
+      },
+      {
+        "name": "Middle",
+        "desc": "水平居中",
+        "extra": null
+      },
+      {
+        "name": "Right",
+        "desc": "右对齐",
+        "extra": null
+      }
+    ],
+    "TextVerticalAlignment": [
+      {
+        "name": "Top",
+        "desc": "顶部对齐",
+        "extra": null
+      },
+      {
+        "name": "Middle",
+        "desc": "垂直居中",
+        "extra": null
+      },
+      {
+        "name": "Bottom",
+        "desc": "底部对齐",
+        "extra": null
+      }
+    ],
+    "ImageType": [
+      {
+        "name": "Basic",
+        "desc": "基础",
+        "extra": null
+      },
+      {
+        "name": "Stretch",
+        "desc": "拉伸",
+        "extra": null
+      }
+    ],
+    "ImageSource": [
+      {
+        "name": "StaticReference",
+        "desc": "静态引用",
+        "extra": null
+      },
+      {
+        "name": "Item",
+        "desc": "道具",
+        "extra": null
+      },
+      {
+        "name": "Equipment",
+        "desc": "装备",
+        "extra": null
+      },
+      {
+        "name": "Skill",
+        "desc": "技能",
+        "extra": null
+      },
+      {
+        "name": "UnitStatus",
+        "desc": "单位状态",
+        "extra": null
+      },
+      {
+        "name": "Faction",
+        "desc": "阵营",
+        "extra": null
+      },
+      {
+        "name": "Currency",
+        "desc": "货币",
+        "extra": null
+      },
+      {
+        "name": "Prefab",
+        "desc": "元件",
+        "extra": null
+      }
+    ],
+    "ImageFillType": [
+      {
+        "name": "Unused",
+        "desc": "不使用填充",
+        "extra": null
+      },
+      {
+        "name": "Horizontal",
+        "desc": "水平",
+        "extra": null
+      },
+      {
+        "name": "Vertical",
+        "desc": "垂直",
+        "extra": null
+      },
+      {
+        "name": "Radial90",
+        "desc": "90度环绕",
+        "extra": null
+      },
+      {
+        "name": "Radial180",
+        "desc": "180度环绕",
+        "extra": null
+      },
+      {
+        "name": "Radial360",
+        "desc": "360度环绕",
+        "extra": null
+      }
+    ],
+    "ImageFillHorizontalType": [
+      {
+        "name": "Left",
+        "desc": "从左侧开始",
+        "extra": null
+      },
+      {
+        "name": "Right",
+        "desc": "从右侧开始",
+        "extra": null
+      }
+    ],
+    "ImageFillVerticalType": [
+      {
+        "name": "Bottom",
+        "desc": "从底部开始",
+        "extra": null
+      },
+      {
+        "name": "Top",
+        "desc": "从顶部开始",
+        "extra": null
+      }
+    ],
+    "ImageFillRadial90Type": [
+      {
+        "name": "BottomLeft",
+        "desc": "左下",
+        "extra": null
+      },
+      {
+        "name": "TopLeft",
+        "desc": "左上",
+        "extra": null
+      },
+      {
+        "name": "TopRight",
+        "desc": "右上",
+        "extra": null
+      },
+      {
+        "name": "BottomRight",
+        "desc": "右下",
+        "extra": null
+      }
+    ],
+    "ImageFillRadialType": [
+      {
+        "name": "Bottom",
+        "desc": "底部",
+        "extra": null
+      },
+      {
+        "name": "Left",
+        "desc": "左侧",
+        "extra": null
+      },
+      {
+        "name": "Top",
+        "desc": "顶部",
+        "extra": null
+      },
+      {
+        "name": "Right",
+        "desc": "右侧",
+        "extra": null
+      }
+    ],
+    "ImageMaskSoftEdgeMode": [
+      {
+        "name": "Percentage",
+        "desc": "按比例设置边缘羽化",
+        "extra": null
+      },
+      {
+        "name": "Pixel",
+        "desc": "按像素设置边缘羽化",
+        "extra": null
+      }
+    ],
+    "UIAnimationLayer": [
+      {
+        "name": "AboveAllControls",
+        "desc": "所有控件之上",
+        "extra": null
+      },
+      {
+        "name": "BelowAllControls",
+        "desc": "所有控件之下",
+        "extra": null
+      }
+    ],
+    "KeyboardKeyCode": [
+      {
+        "name": "CraftspersonKey1",
+        "desc": "奇匠按键1",
+        "extra": "1"
+      },
+      {
+        "name": "CraftspersonKey2",
+        "desc": "奇匠按键2",
+        "extra": "2"
+      },
+      {
+        "name": "CraftspersonKey3",
+        "desc": "奇匠按键3",
+        "extra": "3"
+      },
+      {
+        "name": "CraftspersonKey4",
+        "desc": "奇匠按键4",
+        "extra": "4"
+      },
+      {
+        "name": "CraftspersonKey5",
+        "desc": "奇匠按键5",
+        "extra": "5"
+      },
+      {
+        "name": "CraftspersonKey6",
+        "desc": "奇匠按键6",
+        "extra": "6"
+      },
+      {
+        "name": "CraftspersonKey7",
+        "desc": "奇匠按键7",
+        "extra": "7"
+      },
+      {
+        "name": "CraftspersonKey8",
+        "desc": "奇匠按键8",
+        "extra": "8"
+      },
+      {
+        "name": "CraftspersonKey9",
+        "desc": "奇匠按键9",
+        "extra": "9"
+      },
+      {
+        "name": "CraftspersonKey10",
+        "desc": "奇匠按键10",
+        "extra": "0"
+      },
+      {
+        "name": "CraftspersonKey11",
+        "desc": "奇匠按键11",
+        "extra": "U"
+      },
+      {
+        "name": "CraftspersonKey12",
+        "desc": "奇匠按键12",
+        "extra": "Z"
+      },
+      {
+        "name": "CraftspersonKey13",
+        "desc": "奇匠按键13",
+        "extra": "Y"
+      },
+      {
+        "name": "CraftspersonKey14",
+        "desc": "奇匠按键14",
+        "extra": "G"
+      },
+      {
+        "name": "CraftspersonKey15",
+        "desc": "奇匠按键15",
+        "extra": "H"
+      },
+      {
+        "name": "CraftspersonKey16",
+        "desc": "奇匠按键16",
+        "extra": "I"
+      },
+      {
+        "name": "CraftspersonKey17",
+        "desc": "奇匠按键17",
+        "extra": "O"
+      },
+      {
+        "name": "CraftspersonKey18",
+        "desc": "奇匠按键18",
+        "extra": "P"
+      },
+      {
+        "name": "CraftspersonKey19",
+        "desc": "奇匠按键19",
+        "extra": "J"
+      },
+      {
+        "name": "CraftspersonKey20",
+        "desc": "奇匠按键20",
+        "extra": "K"
+      },
+      {
+        "name": "CraftspersonKey21",
+        "desc": "奇匠按键21",
+        "extra": "L"
+      },
+      {
+        "name": "CraftspersonKey22",
+        "desc": "奇匠按键22",
+        "extra": "V"
+      },
+      {
+        "name": "CraftspersonKey23",
+        "desc": "奇匠按键23",
+        "extra": "F5"
+      },
+      {
+        "name": "CraftspersonKey24",
+        "desc": "奇匠按键24",
+        "extra": "F6"
+      },
+      {
+        "name": "CraftspersonKey25",
+        "desc": "奇匠按键25",
+        "extra": "F7"
+      },
+      {
+        "name": "CraftspersonKey26",
+        "desc": "奇匠按键26",
+        "extra": "F8"
+      },
+      {
+        "name": "CraftspersonKey27",
+        "desc": "奇匠按键27",
+        "extra": "F9"
+      },
+      {
+        "name": "CraftspersonKey28",
+        "desc": "奇匠按键28",
+        "extra": "F10"
+      },
+      {
+        "name": "CraftspersonKey29",
+        "desc": "奇匠按键29",
+        "extra": "`"
+      },
+      {
+        "name": "CraftspersonKey30",
+        "desc": "奇匠按键30",
+        "extra": "-"
+      },
+      {
+        "name": "CraftspersonKey31",
+        "desc": "奇匠按键31",
+        "extra": "="
+      },
+      {
+        "name": "CraftspersonKey32",
+        "desc": "奇匠按键32",
+        "extra": "["
+      },
+      {
+        "name": "CraftspersonKey33",
+        "desc": "奇匠按键33",
+        "extra": ","
+      },
+      {
+        "name": "CraftspersonKey34",
+        "desc": "奇匠按键34",
+        "extra": "."
+      },
+      {
+        "name": "CraftspersonKey35",
+        "desc": "奇匠按键35",
+        "extra": "/"
+      },
+      {
+        "name": "CraftspersonKey36",
+        "desc": "奇匠按键36",
+        "extra": "↑"
+      },
+      {
+        "name": "CraftspersonKey37",
+        "desc": "奇匠按键37",
+        "extra": "↓"
+      },
+      {
+        "name": "CraftspersonKey38",
+        "desc": "奇匠按键38",
+        "extra": "←"
+      },
+      {
+        "name": "CraftspersonKey39",
+        "desc": "奇匠按键39",
+        "extra": "→"
+      },
+      {
+        "name": "CraftspersonKey40",
+        "desc": "奇匠按键40",
+        "extra": "右Ctrl"
+      },
+      {
+        "name": "CraftspersonKey41",
+        "desc": "奇匠按键41",
+        "extra": "右Shift"
+      },
+      {
+        "name": "CraftspersonKey42",
+        "desc": "奇匠按键42",
+        "extra": "Backspace"
+      },
+      {
+        "name": "CraftspersonKey43",
+        "desc": "奇匠按键43",
+        "extra": "CapsLock"
+      },
+      {
+        "name": "MoveForwardKey",
+        "desc": "向前移动",
+        "extra": "W"
+      },
+      {
+        "name": "MoveBackwardKey",
+        "desc": "向后移动",
+        "extra": "S"
+      },
+      {
+        "name": "MoveLeftKey",
+        "desc": "向左移动",
+        "extra": "A"
+      },
+      {
+        "name": "MoveRightKey",
+        "desc": "向右移动",
+        "extra": "D"
+      },
+      {
+        "name": "SwitchToWalkOrRunKey",
+        "desc": "切换行走/奔跑状态",
+        "extra": "左Ctrl"
+      },
+      {
+        "name": "SprintKey",
+        "desc": "冲刺",
+        "extra": "鼠标右键"
+      },
+      {
+        "name": "JumpKey",
+        "desc": "跳跃",
+        "extra": "Space"
+      },
+      {
+        "name": "DropKey",
+        "desc": "落下",
+        "extra": "X"
+      },
+      {
+        "name": "OpenShortcutWheelKey",
+        "desc": "呼出快捷轮盘",
+        "extra": "Tab"
+      },
+      {
+        "name": "InteractKey",
+        "desc": "拾取/交互",
+        "extra": "F"
+      },
+      {
+        "name": "NormalAttackKey",
+        "desc": "普通攻击",
+        "extra": "鼠标左键"
+      },
+      {
+        "name": "CharacterSkill1Key",
+        "desc": "角色技能1",
+        "extra": "E"
+      },
+      {
+        "name": "CharacterSkill2Key",
+        "desc": "角色技能2",
+        "extra": "Q"
+      },
+      {
+        "name": "CharacterSkill3Key",
+        "desc": "角色技能3",
+        "extra": "R"
+      },
+      {
+        "name": "CharacterSkill4Key",
+        "desc": "角色技能4",
+        "extra": "T"
+      },
+      {
+        "name": "None",
+        "desc": "无",
+        "extra": "无"
+      }
+    ],
+    "ControllerKeyCode": [
+      {
+        "name": "CraftspersonKey1",
+        "desc": "奇匠按键1",
+        "extra": "十字键左"
+      },
+      {
+        "name": "CraftspersonKey2",
+        "desc": "奇匠按键2",
+        "extra": "十字键下"
+      },
+      {
+        "name": "CraftspersonKey3",
+        "desc": "奇匠按键3",
+        "extra": "LT"
+      },
+      {
+        "name": "CraftspersonKey4",
+        "desc": "奇匠按键4",
+        "extra": "LB + Y"
+      },
+      {
+        "name": "CraftspersonKey5",
+        "desc": "奇匠按键5",
+        "extra": "LB + X"
+      },
+      {
+        "name": "CraftspersonKey6",
+        "desc": "奇匠按键6",
+        "extra": "LB + A"
+      },
+      {
+        "name": "CraftspersonKey7",
+        "desc": "奇匠按键7",
+        "extra": "LB + 十字键上"
+      },
+      {
+        "name": "CraftspersonKey8",
+        "desc": "奇匠按键8",
+        "extra": "LB + 十字键右"
+      },
+      {
+        "name": "CraftspersonKey9",
+        "desc": "奇匠按键9",
+        "extra": "LB + 十字键左"
+      },
+      {
+        "name": "CraftspersonKey10",
+        "desc": "奇匠按键10",
+        "extra": "LB + 十字键下"
+      },
+      {
+        "name": "CraftspersonKey11",
+        "desc": "奇匠按键11",
+        "extra": "LB + RB"
+      },
+      {
+        "name": "CraftspersonKey12",
+        "desc": "奇匠按键12",
+        "extra": "LB + LT"
+      },
+      {
+        "name": "CraftspersonKey13",
+        "desc": "奇匠按键13",
+        "extra": "LB + RT"
+      },
+      {
+        "name": "CraftspersonKey14",
+        "desc": "奇匠按键14",
+        "extra": "LB + LS(按下)"
+      },
+      {
+        "name": "SprintKey",
+        "desc": "冲刺",
+        "extra": "RB"
+      },
+      {
+        "name": "JumpKey",
+        "desc": "跳跃",
+        "extra": "A"
+      },
+      {
+        "name": "InteractKey",
+        "desc": "拾取/交互",
+        "extra": "X"
+      },
+      {
+        "name": "NormalAttackKey",
+        "desc": "普通攻击",
+        "extra": "B"
+      },
+      {
+        "name": "CharacterSkill1Key",
+        "desc": "角色技能1",
+        "extra": "RT"
+      },
+      {
+        "name": "CharacterSkill2Key",
+        "desc": "角色技能2",
+        "extra": "Y"
+      },
+      {
+        "name": "CharacterSkill3Key",
+        "desc": "角色技能3",
+        "extra": "十字键上"
+      },
+      {
+        "name": "CharacterSkill4Key",
+        "desc": "角色技能4",
+        "extra": "十字键右"
+      },
+      {
+        "name": "MenuConfirmKey",
+        "desc": "菜单确认",
+        "extra": "—（由手柄导航配置决定）"
+      },
+      {
+        "name": "MenuBackKey",
+        "desc": "菜单返回",
+        "extra": "—（由手柄导航配置决定）"
+      },
+      {
+        "name": "None",
+        "desc": "无",
+        "extra": "无"
+      }
+    ],
+    "KeyEventType": [
+      {
+        "name": "KeyboardCraftspersonKey1Down",
+        "desc": "键鼠：奇匠按键1（按下）",
+        "extra": "1"
+      },
+      {
+        "name": "KeyboardCraftspersonKey2Down",
+        "desc": "键鼠：奇匠按键2（按下）",
+        "extra": "2"
+      },
+      {
+        "name": "KeyboardCraftspersonKey3Down",
+        "desc": "键鼠：奇匠按键3（按下）",
+        "extra": "3"
+      },
+      {
+        "name": "KeyboardCraftspersonKey4Down",
+        "desc": "键鼠：奇匠按键4（按下）",
+        "extra": "4"
+      },
+      {
+        "name": "KeyboardCraftspersonKey5Down",
+        "desc": "键鼠：奇匠按键5（按下）",
+        "extra": "5"
+      },
+      {
+        "name": "KeyboardCraftspersonKey6Down",
+        "desc": "键鼠：奇匠按键6（按下）",
+        "extra": "6"
+      },
+      {
+        "name": "KeyboardCraftspersonKey7Down",
+        "desc": "键鼠：奇匠按键7（按下）",
+        "extra": "7"
+      },
+      {
+        "name": "KeyboardCraftspersonKey8Down",
+        "desc": "键鼠：奇匠按键8（按下）",
+        "extra": "8"
+      },
+      {
+        "name": "KeyboardCraftspersonKey9Down",
+        "desc": "键鼠：奇匠按键9（按下）",
+        "extra": "9"
+      },
+      {
+        "name": "KeyboardCraftspersonKey10Down",
+        "desc": "键鼠：奇匠按键10（按下）",
+        "extra": "0"
+      },
+      {
+        "name": "KeyboardCraftspersonKey11Down",
+        "desc": "键鼠：奇匠按键11（按下）",
+        "extra": "U"
+      },
+      {
+        "name": "KeyboardCraftspersonKey12Down",
+        "desc": "键鼠：奇匠按键12（按下）",
+        "extra": "Z"
+      },
+      {
+        "name": "KeyboardCraftspersonKey13Down",
+        "desc": "键鼠：奇匠按键13（按下）",
+        "extra": "Y"
+      },
+      {
+        "name": "KeyboardCraftspersonKey14Down",
+        "desc": "键鼠：奇匠按键14（按下）",
+        "extra": "G"
+      },
+      {
+        "name": "KeyboardCraftspersonKey15Down",
+        "desc": "键鼠：奇匠按键15（按下）",
+        "extra": "H"
+      },
+      {
+        "name": "KeyboardCraftspersonKey16Down",
+        "desc": "键鼠：奇匠按键16（按下）",
+        "extra": "I"
+      },
+      {
+        "name": "KeyboardCraftspersonKey17Down",
+        "desc": "键鼠：奇匠按键17（按下）",
+        "extra": "O"
+      },
+      {
+        "name": "KeyboardCraftspersonKey18Down",
+        "desc": "键鼠：奇匠按键18（按下）",
+        "extra": "P"
+      },
+      {
+        "name": "KeyboardCraftspersonKey19Down",
+        "desc": "键鼠：奇匠按键19（按下）",
+        "extra": "J"
+      },
+      {
+        "name": "KeyboardCraftspersonKey20Down",
+        "desc": "键鼠：奇匠按键20（按下）",
+        "extra": "K"
+      },
+      {
+        "name": "KeyboardCraftspersonKey21Down",
+        "desc": "键鼠：奇匠按键21（按下）",
+        "extra": "L"
+      },
+      {
+        "name": "KeyboardCraftspersonKey22Down",
+        "desc": "键鼠：奇匠按键22（按下）",
+        "extra": "V"
+      },
+      {
+        "name": "KeyboardCraftspersonKey23Down",
+        "desc": "键鼠：奇匠按键23（按下）",
+        "extra": "F5"
+      },
+      {
+        "name": "KeyboardCraftspersonKey24Down",
+        "desc": "键鼠：奇匠按键24（按下）",
+        "extra": "F6"
+      },
+      {
+        "name": "KeyboardCraftspersonKey25Down",
+        "desc": "键鼠：奇匠按键25（按下）",
+        "extra": "F7"
+      },
+      {
+        "name": "KeyboardCraftspersonKey26Down",
+        "desc": "键鼠：奇匠按键26（按下）",
+        "extra": "F8"
+      },
+      {
+        "name": "KeyboardCraftspersonKey27Down",
+        "desc": "键鼠：奇匠按键27（按下）",
+        "extra": "F9"
+      },
+      {
+        "name": "KeyboardCraftspersonKey28Down",
+        "desc": "键鼠：奇匠按键28（按下）",
+        "extra": "F10"
+      },
+      {
+        "name": "KeyboardCraftspersonKey29Down",
+        "desc": "键鼠：奇匠按键29（按下）",
+        "extra": "`"
+      },
+      {
+        "name": "KeyboardCraftspersonKey30Down",
+        "desc": "键鼠：奇匠按键30（按下）",
+        "extra": "-"
+      },
+      {
+        "name": "KeyboardCraftspersonKey31Down",
+        "desc": "键鼠：奇匠按键31（按下）",
+        "extra": "="
+      },
+      {
+        "name": "KeyboardCraftspersonKey32Down",
+        "desc": "键鼠：奇匠按键32（按下）",
+        "extra": "["
+      },
+      {
+        "name": "KeyboardCraftspersonKey33Down",
+        "desc": "键鼠：奇匠按键33（按下）",
+        "extra": ","
+      },
+      {
+        "name": "KeyboardCraftspersonKey34Down",
+        "desc": "键鼠：奇匠按键34（按下）",
+        "extra": "."
+      },
+      {
+        "name": "KeyboardCraftspersonKey35Down",
+        "desc": "键鼠：奇匠按键35（按下）",
+        "extra": "/"
+      },
+      {
+        "name": "KeyboardCraftspersonKey36Down",
+        "desc": "键鼠：奇匠按键36（按下）",
+        "extra": "↑"
+      },
+      {
+        "name": "KeyboardCraftspersonKey37Down",
+        "desc": "键鼠：奇匠按键37（按下）",
+        "extra": "↓"
+      },
+      {
+        "name": "KeyboardCraftspersonKey38Down",
+        "desc": "键鼠：奇匠按键38（按下）",
+        "extra": "←"
+      },
+      {
+        "name": "KeyboardCraftspersonKey39Down",
+        "desc": "键鼠：奇匠按键39（按下）",
+        "extra": "→"
+      },
+      {
+        "name": "KeyboardCraftspersonKey40Down",
+        "desc": "键鼠：奇匠按键40（按下）",
+        "extra": "右Ctrl"
+      },
+      {
+        "name": "KeyboardCraftspersonKey41Down",
+        "desc": "键鼠：奇匠按键41（按下）",
+        "extra": "右Shift"
+      },
+      {
+        "name": "KeyboardCraftspersonKey42Down",
+        "desc": "键鼠：奇匠按键42（按下）",
+        "extra": "Backspace"
+      },
+      {
+        "name": "KeyboardCraftspersonKey43Down",
+        "desc": "键鼠：奇匠按键43（按下）",
+        "extra": "CapsLock"
+      },
+      {
+        "name": "KeyboardMoveForwardKeyDown",
+        "desc": "键鼠：向前移动（按下）",
+        "extra": "W"
+      },
+      {
+        "name": "KeyboardMoveBackwardKeyDown",
+        "desc": "键鼠：向后移动（按下）",
+        "extra": "S"
+      },
+      {
+        "name": "KeyboardMoveLeftKeyDown",
+        "desc": "键鼠：向左移动（按下）",
+        "extra": "A"
+      },
+      {
+        "name": "KeyboardMoveRightKeyDown",
+        "desc": "键鼠：向右移动（按下）",
+        "extra": "D"
+      },
+      {
+        "name": "KeyboardSwitchToWalkOrRunKeyDown",
+        "desc": "键鼠：切换行走/奔跑状态（按下）",
+        "extra": "左Ctrl"
+      },
+      {
+        "name": "KeyboardSprintKeyDown",
+        "desc": "键鼠：冲刺（按下）",
+        "extra": "鼠标右键"
+      },
+      {
+        "name": "KeyboardJumpKeyDown",
+        "desc": "键鼠：跳跃（按下）",
+        "extra": "Space"
+      },
+      {
+        "name": "KeyboardDropKeyDown",
+        "desc": "键鼠：落下（按下）",
+        "extra": "X"
+      },
+      {
+        "name": "KeyboardOpenShortcutWheelKeyDown",
+        "desc": "键鼠：呼出快捷轮盘（按下）",
+        "extra": "Tab"
+      },
+      {
+        "name": "KeyboardInteractKeyDown",
+        "desc": "键鼠：拾取/交互（按下）",
+        "extra": "F"
+      },
+      {
+        "name": "KeyboardNormalAttackKeyDown",
+        "desc": "键鼠：普通攻击（按下）",
+        "extra": "鼠标左键"
+      },
+      {
+        "name": "KeyboardCharacterSkill1KeyDown",
+        "desc": "键鼠：角色技能1（按下）",
+        "extra": "E"
+      },
+      {
+        "name": "KeyboardCharacterSkill2KeyDown",
+        "desc": "键鼠：角色技能2（按下）",
+        "extra": "Q"
+      },
+      {
+        "name": "KeyboardCharacterSkill3KeyDown",
+        "desc": "键鼠：角色技能3（按下）",
+        "extra": "R"
+      },
+      {
+        "name": "KeyboardCharacterSkill4KeyDown",
+        "desc": "键鼠：角色技能4（按下）",
+        "extra": "T"
+      },
+      {
+        "name": "KeyboardCraftspersonKey1Up",
+        "desc": "键鼠：奇匠按键1（抬起）",
+        "extra": "1"
+      },
+      {
+        "name": "KeyboardCraftspersonKey2Up",
+        "desc": "键鼠：奇匠按键2（抬起）",
+        "extra": "2"
+      },
+      {
+        "name": "KeyboardCraftspersonKey3Up",
+        "desc": "键鼠：奇匠按键3（抬起）",
+        "extra": "3"
+      },
+      {
+        "name": "KeyboardCraftspersonKey4Up",
+        "desc": "键鼠：奇匠按键4（抬起）",
+        "extra": "4"
+      },
+      {
+        "name": "KeyboardCraftspersonKey5Up",
+        "desc": "键鼠：奇匠按键5（抬起）",
+        "extra": "5"
+      },
+      {
+        "name": "KeyboardCraftspersonKey6Up",
+        "desc": "键鼠：奇匠按键6（抬起）",
+        "extra": "6"
+      },
+      {
+        "name": "KeyboardCraftspersonKey7Up",
+        "desc": "键鼠：奇匠按键7（抬起）",
+        "extra": "7"
+      },
+      {
+        "name": "KeyboardCraftspersonKey8Up",
+        "desc": "键鼠：奇匠按键8（抬起）",
+        "extra": "8"
+      },
+      {
+        "name": "KeyboardCraftspersonKey9Up",
+        "desc": "键鼠：奇匠按键9（抬起）",
+        "extra": "9"
+      },
+      {
+        "name": "KeyboardCraftspersonKey10Up",
+        "desc": "键鼠：奇匠按键10（抬起）",
+        "extra": "0"
+      },
+      {
+        "name": "KeyboardCraftspersonKey11Up",
+        "desc": "键鼠：奇匠按键11（抬起）",
+        "extra": "U"
+      },
+      {
+        "name": "KeyboardCraftspersonKey12Up",
+        "desc": "键鼠：奇匠按键12（抬起）",
+        "extra": "Z"
+      },
+      {
+        "name": "KeyboardCraftspersonKey13Up",
+        "desc": "键鼠：奇匠按键13（抬起）",
+        "extra": "Y"
+      },
+      {
+        "name": "KeyboardCraftspersonKey14Up",
+        "desc": "键鼠：奇匠按键14（抬起）",
+        "extra": "G"
+      },
+      {
+        "name": "KeyboardCraftspersonKey15Up",
+        "desc": "键鼠：奇匠按键15（抬起）",
+        "extra": "H"
+      },
+      {
+        "name": "KeyboardCraftspersonKey16Up",
+        "desc": "键鼠：奇匠按键16（抬起）",
+        "extra": "I"
+      },
+      {
+        "name": "KeyboardCraftspersonKey17Up",
+        "desc": "键鼠：奇匠按键17（抬起）",
+        "extra": "O"
+      },
+      {
+        "name": "KeyboardCraftspersonKey18Up",
+        "desc": "键鼠：奇匠按键18（抬起）",
+        "extra": "P"
+      },
+      {
+        "name": "KeyboardCraftspersonKey19Up",
+        "desc": "键鼠：奇匠按键19（抬起）",
+        "extra": "J"
+      },
+      {
+        "name": "KeyboardCraftspersonKey20Up",
+        "desc": "键鼠：奇匠按键20（抬起）",
+        "extra": "K"
+      },
+      {
+        "name": "KeyboardCraftspersonKey21Up",
+        "desc": "键鼠：奇匠按键21（抬起）",
+        "extra": "L"
+      },
+      {
+        "name": "KeyboardCraftspersonKey22Up",
+        "desc": "键鼠：奇匠按键22（抬起）",
+        "extra": "V"
+      },
+      {
+        "name": "KeyboardCraftspersonKey23Up",
+        "desc": "键鼠：奇匠按键23（抬起）",
+        "extra": "F5"
+      },
+      {
+        "name": "KeyboardCraftspersonKey24Up",
+        "desc": "键鼠：奇匠按键24（抬起）",
+        "extra": "F6"
+      },
+      {
+        "name": "KeyboardCraftspersonKey25Up",
+        "desc": "键鼠：奇匠按键25（抬起）",
+        "extra": "F7"
+      },
+      {
+        "name": "KeyboardCraftspersonKey26Up",
+        "desc": "键鼠：奇匠按键26（抬起）",
+        "extra": "F8"
+      },
+      {
+        "name": "KeyboardCraftspersonKey27Up",
+        "desc": "键鼠：奇匠按键27（抬起）",
+        "extra": "F9"
+      },
+      {
+        "name": "KeyboardCraftspersonKey28Up",
+        "desc": "键鼠：奇匠按键28（抬起）",
+        "extra": "F10"
+      },
+      {
+        "name": "KeyboardCraftspersonKey29Up",
+        "desc": "键鼠：奇匠按键29（抬起）",
+        "extra": "`"
+      },
+      {
+        "name": "KeyboardCraftspersonKey30Up",
+        "desc": "键鼠：奇匠按键30（抬起）",
+        "extra": "-"
+      },
+      {
+        "name": "KeyboardCraftspersonKey31Up",
+        "desc": "键鼠：奇匠按键31（抬起）",
+        "extra": "="
+      },
+      {
+        "name": "KeyboardCraftspersonKey32Up",
+        "desc": "键鼠：奇匠按键32（抬起）",
+        "extra": "["
+      },
+      {
+        "name": "KeyboardCraftspersonKey33Up",
+        "desc": "键鼠：奇匠按键33（抬起）",
+        "extra": ","
+      },
+      {
+        "name": "KeyboardCraftspersonKey34Up",
+        "desc": "键鼠：奇匠按键34（抬起）",
+        "extra": "."
+      },
+      {
+        "name": "KeyboardCraftspersonKey35Up",
+        "desc": "键鼠：奇匠按键35（抬起）",
+        "extra": "/"
+      },
+      {
+        "name": "KeyboardCraftspersonKey36Up",
+        "desc": "键鼠：奇匠按键36（抬起）",
+        "extra": "↑"
+      },
+      {
+        "name": "KeyboardCraftspersonKey37Up",
+        "desc": "键鼠：奇匠按键37（抬起）",
+        "extra": "↓"
+      },
+      {
+        "name": "KeyboardCraftspersonKey38Up",
+        "desc": "键鼠：奇匠按键38（抬起）",
+        "extra": "←"
+      },
+      {
+        "name": "KeyboardCraftspersonKey39Up",
+        "desc": "键鼠：奇匠按键39（抬起）",
+        "extra": "→"
+      },
+      {
+        "name": "KeyboardCraftspersonKey40Up",
+        "desc": "键鼠：奇匠按键40（抬起）",
+        "extra": "右Ctrl"
+      },
+      {
+        "name": "KeyboardCraftspersonKey41Up",
+        "desc": "键鼠：奇匠按键41（抬起）",
+        "extra": "右Shift"
+      },
+      {
+        "name": "KeyboardCraftspersonKey42Up",
+        "desc": "键鼠：奇匠按键42（抬起）",
+        "extra": "Backspace"
+      },
+      {
+        "name": "KeyboardCraftspersonKey43Up",
+        "desc": "键鼠：奇匠按键43（抬起）",
+        "extra": "CapsLock"
+      },
+      {
+        "name": "KeyboardMoveForwardKeyUp",
+        "desc": "键鼠：向前移动（抬起）",
+        "extra": "W"
+      },
+      {
+        "name": "KeyboardMoveBackwardKeyUp",
+        "desc": "键鼠：向后移动（抬起）",
+        "extra": "S"
+      },
+      {
+        "name": "KeyboardMoveLeftKeyUp",
+        "desc": "键鼠：向左移动（抬起）",
+        "extra": "A"
+      },
+      {
+        "name": "KeyboardMoveRightKeyUp",
+        "desc": "键鼠：向右移动（抬起）",
+        "extra": "D"
+      },
+      {
+        "name": "KeyboardSwitchToWalkOrRunKeyUp",
+        "desc": "键鼠：切换行走/奔跑状态（抬起）",
+        "extra": "左Ctrl"
+      },
+      {
+        "name": "KeyboardSprintKeyUp",
+        "desc": "键鼠：冲刺（抬起）",
+        "extra": "鼠标右键"
+      },
+      {
+        "name": "KeyboardJumpKeyUp",
+        "desc": "键鼠：跳跃（抬起）",
+        "extra": "Space"
+      },
+      {
+        "name": "KeyboardDropKeyUp",
+        "desc": "键鼠：落下（抬起）",
+        "extra": "X"
+      },
+      {
+        "name": "KeyboardOpenShortcutWheelKeyUp",
+        "desc": "键鼠：呼出快捷轮盘（抬起）",
+        "extra": "Tab"
+      },
+      {
+        "name": "KeyboardInteractKeyUp",
+        "desc": "键鼠：拾取/交互（抬起）",
+        "extra": "F"
+      },
+      {
+        "name": "KeyboardNormalAttackKeyUp",
+        "desc": "键鼠：普通攻击（抬起）",
+        "extra": "鼠标左键"
+      },
+      {
+        "name": "KeyboardCharacterSkill1KeyUp",
+        "desc": "键鼠：角色技能1（抬起）",
+        "extra": "E"
+      },
+      {
+        "name": "KeyboardCharacterSkill2KeyUp",
+        "desc": "键鼠：角色技能2（抬起）",
+        "extra": "Q"
+      },
+      {
+        "name": "KeyboardCharacterSkill3KeyUp",
+        "desc": "键鼠：角色技能3（抬起）",
+        "extra": "R"
+      },
+      {
+        "name": "KeyboardCharacterSkill4KeyUp",
+        "desc": "键鼠：角色技能4（抬起）",
+        "extra": "T"
+      },
+      {
+        "name": "ControllerCraftspersonKey1Down",
+        "desc": "手柄：奇匠按键1（按下）",
+        "extra": "十字键左"
+      },
+      {
+        "name": "ControllerCraftspersonKey2Down",
+        "desc": "手柄：奇匠按键2（按下）",
+        "extra": "十字键下"
+      },
+      {
+        "name": "ControllerCraftspersonKey3Down",
+        "desc": "手柄：奇匠按键3（按下）",
+        "extra": "LT"
+      },
+      {
+        "name": "ControllerCraftspersonKey4Down",
+        "desc": "手柄：奇匠按键4（按下）",
+        "extra": "LB + Y"
+      },
+      {
+        "name": "ControllerCraftspersonKey5Down",
+        "desc": "手柄：奇匠按键5（按下）",
+        "extra": "LB + X"
+      },
+      {
+        "name": "ControllerCraftspersonKey6Down",
+        "desc": "手柄：奇匠按键6（按下）",
+        "extra": "LB + A"
+      },
+      {
+        "name": "ControllerCraftspersonKey7Down",
+        "desc": "手柄：奇匠按键7（按下）",
+        "extra": "LB + 十字键上"
+      },
+      {
+        "name": "ControllerCraftspersonKey8Down",
+        "desc": "手柄：奇匠按键8（按下）",
+        "extra": "LB + 十字键右"
+      },
+      {
+        "name": "ControllerCraftspersonKey9Down",
+        "desc": "手柄：奇匠按键9（按下）",
+        "extra": "LB + 十字键左"
+      },
+      {
+        "name": "ControllerCraftspersonKey10Down",
+        "desc": "手柄：奇匠按键10（按下）",
+        "extra": "LB + 十字键下"
+      },
+      {
+        "name": "ControllerCraftspersonKey11Down",
+        "desc": "手柄：奇匠按键11（按下）",
+        "extra": "LB + RB"
+      },
+      {
+        "name": "ControllerCraftspersonKey12Down",
+        "desc": "手柄：奇匠按键12（按下）",
+        "extra": "LB + LT"
+      },
+      {
+        "name": "ControllerCraftspersonKey13Down",
+        "desc": "手柄：奇匠按键13（按下）",
+        "extra": "LB + RT"
+      },
+      {
+        "name": "ControllerCraftspersonKey14Down",
+        "desc": "手柄：奇匠按键14（按下）",
+        "extra": "LB + LS(按下)"
+      },
+      {
+        "name": "ControllerSprintKeyDown",
+        "desc": "手柄：冲刺（按下）",
+        "extra": "RB"
+      },
+      {
+        "name": "ControllerJumpKeyDown",
+        "desc": "手柄：跳跃（按下）",
+        "extra": "A"
+      },
+      {
+        "name": "ControllerInteractKeyDown",
+        "desc": "手柄：拾取/交互（按下）",
+        "extra": "X"
+      },
+      {
+        "name": "ControllerNormalAttackKeyDown",
+        "desc": "手柄：普通攻击（按下）",
+        "extra": "B"
+      },
+      {
+        "name": "ControllerCharacterSkill1KeyDown",
+        "desc": "手柄：角色技能1（按下）",
+        "extra": "RT"
+      },
+      {
+        "name": "ControllerCharacterSkill2KeyDown",
+        "desc": "手柄：角色技能2（按下）",
+        "extra": "Y"
+      },
+      {
+        "name": "ControllerCharacterSkill3KeyDown",
+        "desc": "手柄：角色技能3（按下）",
+        "extra": "十字键上"
+      },
+      {
+        "name": "ControllerCharacterSkill4KeyDown",
+        "desc": "手柄：角色技能4（按下）",
+        "extra": "十字键右"
+      },
+      {
+        "name": "ControllerMenuConfirmKeyDown",
+        "desc": "手柄：菜单确认（按下）",
+        "extra": "—（由手柄导航配置决定）"
+      },
+      {
+        "name": "ControllerMenuBackKeyDown",
+        "desc": "手柄：菜单返回（按下）",
+        "extra": "—（由手柄导航配置决定）"
+      },
+      {
+        "name": "ControllerCraftspersonKey1Up",
+        "desc": "手柄：奇匠按键1（抬起）",
+        "extra": "十字键左"
+      },
+      {
+        "name": "ControllerCraftspersonKey2Up",
+        "desc": "手柄：奇匠按键2（抬起）",
+        "extra": "十字键下"
+      },
+      {
+        "name": "ControllerCraftspersonKey3Up",
+        "desc": "手柄：奇匠按键3（抬起）",
+        "extra": "LT"
+      },
+      {
+        "name": "ControllerCraftspersonKey4Up",
+        "desc": "手柄：奇匠按键4（抬起）",
+        "extra": "LB + Y"
+      },
+      {
+        "name": "ControllerCraftspersonKey5Up",
+        "desc": "手柄：奇匠按键5（抬起）",
+        "extra": "LB + X"
+      },
+      {
+        "name": "ControllerCraftspersonKey6Up",
+        "desc": "手柄：奇匠按键6（抬起）",
+        "extra": "LB + A"
+      },
+      {
+        "name": "ControllerCraftspersonKey7Up",
+        "desc": "手柄：奇匠按键7（抬起）",
+        "extra": "LB + 十字键上"
+      },
+      {
+        "name": "ControllerCraftspersonKey8Up",
+        "desc": "手柄：奇匠按键8（抬起）",
+        "extra": "LB + 十字键右"
+      },
+      {
+        "name": "ControllerCraftspersonKey9Up",
+        "desc": "手柄：奇匠按键9（抬起）",
+        "extra": "LB + 十字键左"
+      },
+      {
+        "name": "ControllerCraftspersonKey10Up",
+        "desc": "手柄：奇匠按键10（抬起）",
+        "extra": "LB + 十字键下"
+      },
+      {
+        "name": "ControllerCraftspersonKey11Up",
+        "desc": "手柄：奇匠按键11（抬起）",
+        "extra": "LB + RB"
+      },
+      {
+        "name": "ControllerCraftspersonKey12Up",
+        "desc": "手柄：奇匠按键12（抬起）",
+        "extra": "LB + LT"
+      },
+      {
+        "name": "ControllerCraftspersonKey13Up",
+        "desc": "手柄：奇匠按键13（抬起）",
+        "extra": "LB + RT"
+      },
+      {
+        "name": "ControllerCraftspersonKey14Up",
+        "desc": "手柄：奇匠按键14（抬起）",
+        "extra": "LB + LS(按下)"
+      },
+      {
+        "name": "ControllerSprintKeyUp",
+        "desc": "手柄：冲刺（抬起）",
+        "extra": "RB"
+      },
+      {
+        "name": "ControllerJumpKeyUp",
+        "desc": "手柄：跳跃（抬起）",
+        "extra": "A"
+      },
+      {
+        "name": "ControllerInteractKeyUp",
+        "desc": "手柄：拾取/交互（抬起）",
+        "extra": "X"
+      },
+      {
+        "name": "ControllerNormalAttackKeyUp",
+        "desc": "手柄：普通攻击（抬起）",
+        "extra": "B"
+      },
+      {
+        "name": "ControllerCharacterSkill1KeyUp",
+        "desc": "手柄：角色技能1（抬起）",
+        "extra": "RT"
+      },
+      {
+        "name": "ControllerCharacterSkill2KeyUp",
+        "desc": "手柄：角色技能2（抬起）",
+        "extra": "Y"
+      },
+      {
+        "name": "ControllerCharacterSkill3KeyUp",
+        "desc": "手柄：角色技能3（抬起）",
+        "extra": "十字键上"
+      },
+      {
+        "name": "ControllerCharacterSkill4KeyUp",
+        "desc": "手柄：角色技能4（抬起）",
+        "extra": "十字键右"
+      },
+      {
+        "name": "ControllerMenuConfirmKeyUp",
+        "desc": "手柄：菜单确认（抬起）",
+        "extra": "—（由手柄导航配置决定）"
+      },
+      {
+        "name": "ControllerMenuBackKeyUp",
+        "desc": "手柄：菜单返回（抬起）",
+        "extra": "—（由手柄导航配置决定）"
+      }
+    ]
+  },
+  "skipped_tables": [
+    {
+      "header": [
+        "名词中文",
+        "名词英文"
+      ],
+      "section": [
+        "术语约定"
+      ],
+      "first_row_sample": [
+        "脚本",
+        "Script"
+      ]
+    },
+    {
+      "header": [
+        "类型",
+        "控件名"
+      ],
+      "section": [
+        "具体介绍",
+        "客户端控件",
+        "(1)继承关系"
+      ],
+      "first_row_sample": [
+        "ClientUIImageControl",
+        "图片"
+      ]
+    }
+  ],
+  "warnings": [
+    "跳过未识别表格: 表头=['名词中文', '名词英文']  章节=术语约定",
+    "跳过未识别表格: 表头=['类型', '控件名']  章节=具体介绍/客户端控件/(1)继承关系"
+  ]
+}
