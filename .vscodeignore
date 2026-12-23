@@ -2,7 +2,17 @@
 src/**
 node_modules/**
 out/**/*.map
+out/test/**
 .gitignore
 tsconfig.json
 **/*.ts
 **/*.map
+data/**
+scripts/**
+test.py
+DEVELOPMENT.md
+package-lock.json
+eslint.config.mjs
+.vscode-test.mjs
+.claw/**
+*.vsix

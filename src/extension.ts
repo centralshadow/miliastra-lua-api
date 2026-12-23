@@ -6,7 +6,7 @@ import * as fs from 'fs';
 const INJECTED_KEY = 'genshinUgc.injectedWorkspaces';
 
 export function activate(context: vscode.ExtensionContext) {
-  const channel = vscode.window.createOutputChannel('Genshin UGC Lua');
+  const channel = vscode.window.createOutputChannel('Miliastra Lua');
   context.subscriptions.push(channel);
 
   // ---------- 命令：重启 Lua Server ----------
@@ -73,7 +73,7 @@ async function injectLibrary(
       await context.globalState.update(INJECTED_KEY, [...injected, wsKey]);
       if (config.get<boolean>('promptRestart', true)) {
         const choice = await vscode.window.showInformationMessage(
-          'Genshin UGC Lua: API 定义已注入，需要重启 Lua Server 生效。',
+          'Miliastra Lua: API 定义已注入，需要重启 Lua Server 生效。',
           '立即重启',
           '不再提示'
         );

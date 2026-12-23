@@ -1,9 +1,9 @@
 ---@meta
--- =========================================================================
+-- ===========================================================================
 -- 原神·千星奇域 客户端脚本 API 定义
--- 由 gen_library.py 自动生成，请勿手工编辑
+-- 由 scripts/gen_library.py 根据 data/api.json 自动生成，请勿手工编辑
 -- 文档: https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4
--- =========================================================================
+-- ===========================================================================
 
 -- ============ 全局变量 ============
 ---@type Script
@@ -35,7 +35,7 @@ function OnDestroy() end
 
 ---返回运行时类型名称；用于识别宿主对象
 ---@param value any
----@return string ret1
+---@return string
 function typeof(value) end
 
 ---将传入值写入普通级别日志；该函数不阻断运行
@@ -55,7 +55,7 @@ function game.PrintClientUITree() end
 ---根据已配置的控件模板索引，在 parent 下创建控件实例
 ---@param controlPrefabIndex integer
 ---@param parent ClientUIBaseControl
----@return ClientUIBaseControl ret1
+---@return ClientUIBaseControl
 function game.InstantiateClientUIControl(controlPrefabIndex, parent) end
 
 ---销毁指定客户端控件实例
@@ -64,16 +64,16 @@ function game.DestroyClientUIControl(control) end
 
 ---按客户端控件运行时ID获取控件
 ---@param controlId integer
----@return ClientUIBaseControl ret1
+---@return ClientUIBaseControl
 function game.GetClientUIControl(controlId) end
 
 ---查找名称为 nodeName 的 UI 根控件
 ---@param nodeName string
----@return ClientUIBaseControl ret1
+---@return ClientUIBaseControl
 function game.FindClientUIRoot(nodeName) end
 
 ---获取全部 UI 根控件。即实际显示的客户端控件容器画布中的默认容器节点
----@return ClientUIBaseControl[] ret1
+---@return ClientUIBaseControl[]
 function game.GetClientUIRoots() end
 
 ---获取 UI 画布宽高
@@ -87,7 +87,7 @@ function game.GetUICanvasSize() end
 function game.GetCursorUIPos() end
 
 ---获取当前输入设备类型
----@return Device ret1
+---@return Device
 function game.GetDevice() end
 
 ---设置手柄当前聚焦控件
@@ -95,7 +95,7 @@ function game.GetDevice() end
 function game.SetControllerFocus(control) end
 
 ---获取当前聚焦控件
----@return ClientUIBaseControl ret1
+---@return ClientUIBaseControl
 function game.GetControllerFocus() end
 
 ---获取左摇杆轴值
@@ -112,35 +112,35 @@ function game.GetControllerRightStickAxis() end
 ---@param object any
 ---@param tweenDataTable table
 ---@param duration number
----@return Tween ret1
+---@return Tween
 function game.Tween(object, tweenDataTable, duration) end
 
 ---创建空的补间动画序列
----@return TweenSequence ret1
+---@return TweenSequence
 function game.TweenSequence() end
 
 ---使用服务器约定的信号名称 signalName 创建服务器信号
 ---@param signalName string
----@return ServerSignal ret1
+---@return ServerSignal
 function game.ServerSignal(signalName) end
 
 ---读取 entityType 和 customVariableName 对应的全局自定义变量，支持复杂变量结构（列表、字典、结构体）
 ---@param entityType CustomVariableEntityType
 ---@param customVariableName string
----@return any ret1
+---@return any
 function game.GetGlobalCustomVariableValue(entityType, customVariableName) end
 
----单人模式下设置关卡时停状态； true 开启， false 关闭；不暂停脚本自身
+---单人模式下设置关卡时停状态；true 开启，false 关闭；不暂停脚本自身
 ---@param pause boolean
 function game.PauseLevelTime(pause) end
 
 ---查询是否处于关卡时停
----@return boolean ret1
+---@return boolean
 function game.IsLevelTimePaused() end
 
 ---按已配置的音效 ID 播放 2D 音效，并返回音效实例 ID
 ---@param audioId integer
----@return integer ret1
+---@return integer
 function game.PlayAudio2D(audioId) end
 
 ---停止指定音效实例
@@ -149,36 +149,43 @@ function game.StopAudio(audioInstanceId) end
 
 ---查询音效实例是否存活
 ---@param audioInstanceId integer
----@return boolean ret1
+---@return boolean
 function game.IsAudioAlive(audioInstanceId) end
 
 ---获取当前语言
----@return LanguageType ret1
+---@return LanguageType
 function game.GetLanguageType() end
 
 ---获取当前关卡模式
----@return StageMode ret1
+---@return StageMode
 function game.GetStageMode() end
 
 ---查询当前是否处于测试游玩状态
----@return boolean ret1
+---@return boolean
 function game.IsTestPlay() end
 
 ---按已配置的文本映射 ID 获取本地化文本
 ---@param textMapId string
----@return string ret1
+---@return string
 function game.GetText(textMapId) end
 
 -- ============ 全局表 math ============
 ---判断数值是否为 NaN
 ---@param n any
----@return boolean ret1
+---@return boolean
 function math.isnan(n) end
 
 ---判断数值是否为正负无穷
 ---@param n any
----@return boolean ret1
+---@return boolean
 function math.isinf(n) end
+
+-- ============ 全局表 debug ============
+---生成并返回调用栈文本；message 添加文本开头的说明，level 指定调用栈起始层级；该函数仅返回文本，不自动写入日志
+---@param message any?
+---@param level any?
+---@return string
+function debug.traceback(message, level) end
 
 -- ============ 类定义 ============
 ---@class ClientUIAnimationControl : ClientUIBaseControl
@@ -197,7 +204,7 @@ function ClientUIAnimationControl:StopAnimation() end
 ---@field alive boolean 控件是否存活
 ---@field id integer 运行时ID
 ---@field prefabIndex integer 控件模板索引
----@field active boolean 激活状态； true 时控件可见且挂载脚本逻辑运行， false 时控件不可见且脚本逻辑停止运行。默认为false。
+---@field active boolean 激活状态；true 时控件可见且挂载脚本逻辑运行，false 时控件不可见且脚本逻辑停止运行。默认为false。
 ---@field activeInHierarchy boolean 计入全部父级后的实际激活状态
 ---@field visible boolean 仅控制可见性，不改变激活状态或脚本逻辑运行状态
 ---@field name string 控件名称
@@ -222,17 +229,17 @@ function ClientUIAnimationControl:StopAnimation() end
 ClientUIBaseControl = {}
 
 ---获取直接子控件
----@return ClientUIBaseControl[] ret1
+---@return ClientUIBaseControl[]
 function ClientUIBaseControl:GetChildren() end
 
 ---获取当前控件中名称为 name 的直接子控件
 ---@param name any
----@return ClientUIBaseControl ret1
+---@return ClientUIBaseControl
 function ClientUIBaseControl:GetChild(name) end
 
 ---按路径查找子控件
 ---@param path any
----@return ClientUIBaseControl ret1
+---@return ClientUIBaseControl
 function ClientUIBaseControl:FindChild(path) end
 
 ---设置激活状态；关闭后控件不可见且挂载脚本逻辑停止运行。
@@ -244,20 +251,20 @@ function ClientUIBaseControl:SetActive(active) end
 function ClientUIBaseControl:SetVisible(visible) end
 
 ---获取同级排序索引；返回值范围为 0 到父控件的子控件数量减一
----@return integer ret1
+---@return integer
 function ClientUIBaseControl:GetSiblingIndex() end
 
 ---设置同级排序索引；index 范围为 0 到父控件的子控件数量减一；数值越大通常越靠后、显示越靠上
 ---@param index any
----@return boolean ret1
+---@return boolean
 function ClientUIBaseControl:SetSiblingIndex(index) end
 
 ---移到同级首位
----@return boolean ret1
+---@return boolean
 function ClientUIBaseControl:SetAsFirstSibling() end
 
 ---移到同级末位
----@return boolean ret1
+---@return boolean
 function ClientUIBaseControl:SetAsLastSibling() end
 
 ---无父层级时，以画布左下为原点获取位置；存在父层级时，获取与父层级中心的相对偏移。
@@ -336,19 +343,19 @@ function ClientUIBaseControl:SetLocalRotation(x, y, z) end
 
 ---按路径获取挂载脚本
 ---@param scriptPath any
----@return Script ret1
+---@return Script
 function ClientUIBaseControl:GetScriptByPath(scriptPath) end
 
 ---按脚本映射ID获取脚本
 ---@param scriptMappingId any
----@return Script ret1
+---@return Script
 function ClientUIBaseControl:GetScript(scriptMappingId) end
 
 ---获取控件上全部脚本
----@return Script[] ret1
+---@return Script[]
 function ClientUIBaseControl:GetScripts() end
 
----注册指定按键事件监听；回调返回 boolean ；移除单个监听时需保留该回调引用。同一个容器中，如果交互按键事件被lua回调响应，并标记为已处理，容器内的其他按键不会也响应此次按键事件
+---注册指定按键事件监听；回调返回 boolean；移除单个监听时需保留该回调引用。同一个容器中，如果交互按键事件被lua回调响应，并标记为已处理，容器内的其他按键不会也响应此次按键事件
 ---@param eventType any
 ---@param callback any
 function ClientUIBaseControl:AddKeyEventListener(eventType, callback) end
@@ -406,23 +413,23 @@ ClientUIContainerControl = {}
 ClientUICursorEventAreaControl = {}
 
 ---注册指定光标事件监听；回调接收 CursorEventData
----@param eventType CursorEventType
----@param callback fun(eventData: CursorEventData)
+---@param eventType any
+---@param callback any
 function ClientUICursorEventAreaControl:AddCursorEventListener(eventType, callback) end
 
 ---移除指定光标事件和回调的监听
----@param eventType CursorEventType
----@param callback fun(eventData: CursorEventData)
+---@param eventType any
+---@param callback any
 function ClientUICursorEventAreaControl:RemoveCursorEventListener(eventType, callback) end
 
 ---移除指定光标事件的全部监听
----@param eventType CursorEventType
+---@param eventType any
 function ClientUICursorEventAreaControl:RemoveCursorEventListeners(eventType) end
 
 ---移除全部光标事件监听
 function ClientUICursorEventAreaControl:RemoveAllCursorEventListeners() end
 
----按顺序模拟 CursorDown 、 CursorUp 与 CursorClick
+---按顺序模拟 CursorDown、CursorUp 与 CursorClick
 function ClientUICursorEventAreaControl:SimulateCursorClick() end
 
 ---@class ClientUIFullscreenAnimationControl : ClientUIBaseControl
@@ -442,14 +449,14 @@ ClientUIFullscreenAnimationControl = {}
 ---@field scrollProgress number 滚动进度、Tweenable
 ClientUIGridScrollerControl = {}
 
----刷新列表项并逐项调用回调；刷新回调形式为 fun(control: ClientUIBaseControl, index: integer) ，参数依次为当前列表项控件和列表项索引
+---刷新列表项并逐项调用回调；刷新回调形式为 fun(control: ClientUIBaseControl, index: integer)，参数依次为当前列表项控件和列表项索引
 ---@param itemCount any
 ---@param refreshCallback any
 function ClientUIGridScrollerControl:RefreshItems(itemCount, refreshCallback) end
 
 ---获取列表项控件的索引
 ---@param control any
----@return integer ret1
+---@return integer
 function ClientUIGridScrollerControl:GetItemIndex(control) end
 
 ---获取列表项宽度与高度
@@ -475,7 +482,7 @@ function ClientUIGridScrollerControl:GetPadding() end
 function ClientUIGridScrollerControl:ScrollToItemAt(index, scrollAlignType) end
 
 ---获取滚动内容在滚动方向上的长度
----@return number ret1
+---@return number
 function ClientUIGridScrollerControl:GetContentLength() end
 
 ---@class ClientUIImageControl : ClientUIBaseControl
@@ -496,7 +503,7 @@ function ClientUIGridScrollerControl:GetContentLength() end
 ---@field fillVerticalType ImageFillVerticalType 垂直填充方向
 ---@field fillRadial90Type ImageFillRadial90Type 90度环绕起点
 ---@field fillRadialType ImageFillRadialType 180度环绕和 360度环绕的起点
----@field fillAmount number 进度
+---@field fillAmount number 进度、Tweenable
 ClientUIImageControl = {}
 
 ---设置图片来源与图片 ID
@@ -565,7 +572,7 @@ function ClientUIPresetButtonControl:RemoveCursorEventListeners(eventType) end
 ---移除全部光标事件监听
 function ClientUIPresetButtonControl:RemoveAllCursorEventListeners() end
 
----按顺序模拟 CursorDown 、 CursorUp 与 CursorClick
+---按顺序模拟 CursorDown、CursorUp 与 CursorClick
 function ClientUIPresetButtonControl:SimulateCursorClick() end
 
 ---@class ClientUIReferenceControl : ClientUIBaseControl
@@ -608,15 +615,15 @@ Color = {}
 ---@param r number
 ---@param g number
 ---@param b number
----@return ColorValue ret1
+---@return ColorValue
 function Color.FromRGB(r, g, b) end
 
----由 0–255 RGBA 创建颜色； a 可省略或传 nil 。传nil时等同于255（不透明）
+---由 0–255 RGBA 创建颜色；a 可省略或传 nil。传nil时等同于255（不透明）
 ---@param r number
 ---@param g number
 ---@param b number
 ---@param a number?
----@return ColorValue ret1
+---@return ColorValue
 function Color.FromRGBA(r, g, b, a) end
 
 ---将颜色拆分为0-255的RGBA四个值
@@ -661,13 +668,13 @@ EnumItem = {}
 ---@field enabled boolean 脚本启用状态
 Script = {}
 
----控制当前脚本的 Tick 更新； false 关闭， true 重新启用
+---控制当前脚本的 Tick 更新；false 关闭，true 重新启用
 ---@param enabled boolean
 function Script:EnableUpdate(enabled) end
 
 ---按变量名称 paramName 读取当前脚本内对应变量的参数
 ---@param paramName string
----@return any ret1
+---@return any
 function Script:GetParam(paramName) end
 
 ---在UI脚本内定义的全局方法（脚本内环境）；调用当前脚本中名称为 funcName 的函数；参数应使用运行时支持的可传递类型
@@ -698,12 +705,12 @@ function Script:UnregisterCustomVariableChangedHandler(entityType, customVariabl
 ---@class ServerSignal
 ServerSignal = {}
 
----paramType 指定参数类型， paramValue 指定参数值
+---paramType 指定参数类型，paramValue 指定参数值
 ---@param paramType ParamType
 ---@param paramValue any
 function ServerSignal:AddParam(paramType, paramValue) end
 
----发送已构建的 服务器信号
+---发送已构建的服务器信号
 function ServerSignal:SendSignal() end
 
 ---添加整数参数
@@ -783,16 +790,16 @@ Tween = {}
 
 ---设置缓动类型并返回当前实例
 ---@param easeType EaseType
----@return Tween ret1
+---@return Tween
 function Tween:SetEase(easeType) end
 
----设置 tweenDataTable 中目标值的解释方式； false 表示绝对目标值， true 表示相对当前值的增量
+---设置 tweenDataTable 中目标值的解释方式；false 表示绝对目标值，true 表示相对当前值的增量
 ---@param relative boolean
----@return Tween ret1
+---@return Tween
 function Tween:SetRelative(relative) end
 
 ---开始播放并返回当前实例
----@return Tween ret1
+---@return Tween
 function Tween:Play() end
 
 ---暂停并保留当前进度
@@ -807,23 +814,23 @@ function Tween:Restart() end
 ---立即切换到结束状态并完成
 function Tween:Complete() end
 
----销毁实例； true 表示先切换到结束状态并触发完成回调， false 表示保持当前状态结束且不触发完成回调
+---销毁实例；true 表示先切换到结束状态并触发完成回调，false 表示保持当前状态结束且不触发完成回调
 ---@param complete boolean
 function Tween:Kill(complete) end
 
 ---设置全部循环完成后的回调并返回当前实例
 ---@param onComplete fun()
----@return Tween ret1
+---@return Tween
 function Tween:SetOnComplete(onComplete) end
 
 ---设置步骤完成回调并返回当前实例
 ---@param onStepComplete fun()
----@return Tween ret1
+---@return Tween
 function Tween:SetOnStepComplete(onStepComplete) end
 
 ---设置循环次数并返回当前实例；负数表示无限循环
 ---@param times integer
----@return Tween ret1
+---@return Tween
 function Tween:SetLoops(times) end
 
 ---@class TweenSequence
@@ -831,38 +838,38 @@ TweenSequence = {}
 
 ---在序列末尾接入补间动画补间动画
 ---@param tween Tween
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:Append(tween) end
 
 ---在序列末尾接入指定秒数的等待时间
 ---@param interval number
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:AppendInterval(interval) end
 
 ---在序列末尾接入回调
 ---@param callback fun()
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:AppendCallback(callback) end
 
 ---与当前队尾步骤同时播放；该步骤以最晚结束者为准
 ---@param tween Tween
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:Join(tween) end
 
 ---在指定时间点插入并行补间动画补间动画
 ---@param time number
 ---@param tween Tween
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:Insert(time, tween) end
 
 ---在指定时间点插入回调
 ---@param time number
 ---@param callback fun()
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:InsertCallback(time, callback) end
 
 ---开始播放并返回当前实例
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:Play() end
 
 ---暂停序列
@@ -877,23 +884,23 @@ function TweenSequence:Restart() end
 ---立即完成整个序列
 function TweenSequence:Complete() end
 
----销毁序列； true 表示先完成， false 表示保持当前状态结束
+---销毁序列；true 表示先完成，false 表示保持当前状态结束
 ---@param complete boolean
 function TweenSequence:Kill(complete) end
 
 ---设置整个序列完成回调并返回当前实例
 ---@param onComplete fun()
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:SetOnComplete(onComplete) end
 
 ---设置步骤完成回调并返回当前实例
 ---@param onStepComplete fun()
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:SetOnStepComplete(onStepComplete) end
 
 ---设置循环次数并返回当前实例；负数表示无限循环
 ---@param times integer
----@return TweenSequence ret1
+---@return TweenSequence
 function TweenSequence:SetLoops(times) end
 
 -- ============ 枚举 ============
@@ -1354,6 +1361,8 @@ Enum.ParamType = {
     PrefabId = "PrefabId", -- 元件 ID
     ConfigIdList = "ConfigIdList", -- 配置 ID 列表
     PrefabIdList = "PrefabIdList", -- 元件 ID 列表
+    PlayerCredential = "PlayerCredential", -- 玩家凭证
+    PlayerCredentialList = "PlayerCredentialList", -- 玩家凭证列表
 }
 
 ---@enum ScrollAlignType

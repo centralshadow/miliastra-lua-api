@@ -1,6 +1,6 @@
 <a id="english"></a>
 
-# Genshin UGC Lua API
+# Miliastra Lua API
 
 <div align="center">
 
@@ -9,6 +9,8 @@
 **A VSCode extension providing full IntelliSense support for client-side script development in Genshin Impact's UGC mode "Miliastra Wonderland"**
 
 Autocomplete · Hover Documentation · Type Checking · Code Snippets
+
+[GitHub Repository](https://github.com/centralshadow/miliastra-lua-api) · [Issues](https://github.com/centralshadow/miliastra-lua-api/issues) · [MIT License](LICENSE)
 
 Powered by [Lua Language Server (sumneko)](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)
 
@@ -83,13 +85,13 @@ game.Tween(c, {localScaleX = 2}, 0.5)
 
 ## 📦 API Coverage
 
-Data is compiled from the [official Comprehensive Guide · Client UI Control API documentation](https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4), covering:
+Data is compiled from the [official Comprehensive Guide · Client UI Control API documentation](https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4) (updated 2026-11-11), covering:
 
 - **Script lifecycle**: `OnInit` / `OnStart` / `OnEnable` / `OnDisable` / `OnUpdate` / `OnLevelUpdate` / `OnDestroy`
-- **Global APIs**: `print`, `printerr`, `typeof`, `math.isnan/isinf`
-- **Global objects**: `script` (the `Script` class), `game` (26 functions), `Enum` (27 enum types / 394 enum values), `Color`
+- **Global APIs**: `print`, `printerr`, `typeof`, `debug.traceback`, `math.isnan/isinf`
+- **Global objects**: `script` (the `Script` class), `game` (26 functions), `Enum` (27 enum types / 396 enum values), `Color`
 - **Classes**: `Script`, `Tween`, `TweenSequence`, `ServerSignal`, `CursorEventData`, `EnumItem`
-- **Client UI controls**: `ClientUIBaseControl` and 11 subclasses (image, text box, text view, preset button, cursor detection area, grid view, key prompt, UI animation, full-screen animation, container node, and template reference) — 24 `@class` definitions in total
+- **Client UI controls**: `ClientUIBaseControl` and 11 subclasses (image, text box, text view, preset button, cursor detection area, grid view, key prompt, UI animation, full-screen animation, container node, and template reference) — 19 `@class` definitions in total
 
 ## 🚀 Usage
 
@@ -135,16 +137,16 @@ end
 
 | Command | Description |
 |---|---|
-| `Genshin UGC: Restart Lua Server` | Manually restart the language service so the definitions are reloaded |
+| `Miliastra Lua: Restart Lua Server` | Manually restart the language service so the definitions are reloaded |
 
 ## 🔧 How It Works
 
 ```
-Official API documentation (HTML)
-      │  parse_api.py (BeautifulSoup parsing)
+Official API documentation (Markdown)
+      │  scripts/parse_api.py (Markdown table parsing)
       ▼
-   api.json (259 structured entries + 27 enum types)
-      │  gen_library.py (LuaCATS annotation generation)
+   api.json (264 structured entries + 27 enum types / 396 enum values)
+      │  scripts/gen_library.py (LuaCATS annotation generation)
       ▼
   ugc_api.lua (---@meta definition file)
       │  Injected on extension activation
@@ -156,15 +158,17 @@ Completions / Hover documentation / Type checking / Go to definition
 
 On activation (`onLanguage:lua`), the extension writes its bundled `library/ugc_api.lua` directory into the global `Lua.workspace.library` setting. The file begins with `---@meta`, is used only by the language service, and does not affect diagnostics of user projects. The injection does not modify the `.luarc.json` in your project root.
 
+API data can be regenerated with the scripts in `scripts/`: run `python scripts/parse_api.py path/to/api.md`, then `python scripts/gen_library.py`.
+
 ## ❓ FAQ
 
 <details>
 <summary><b>No completions after typing game.?</b></summary>
 
 1. Make sure the *Lua by sumneko* extension is installed and enabled;
-2. Open the Output panel (`Ctrl+Shift+U`) → select the `Genshin UGC Lua` channel to check the injection logs;
+2. Open the Output panel (`Ctrl+Shift+U`) → select the `Miliastra Lua` channel to check the injection logs;
 3. Check that `Lua.workspace.library` in the global settings contains this extension's `library` path;
-4. Run the command `Genshin UGC: Restart Lua Server`.
+4. Run the command `Miliastra Lua: Restart Lua Server`.
 </details>
 
 <details>
@@ -191,10 +195,20 @@ This extension relies on the language service of sumneko. It is recommended to d
 - Enum definitions are generated as string literals — consistent with runtime behavior, but intended for hints only;
 - The definition data is a snapshot and needs to be updated after official API changes.
 
+## 🤝 Contributing
+
+Source code and issue tracker: [centralshadow/miliastra-lua-api](https://github.com/centralshadow/miliastra-lua-api). Pull requests and issue reports are welcome.
+
+When changing API definitions, regenerate the data, LuaCATS library and README (`python scripts/parse_api.py <api.md>`, `python scripts/gen_library.py`, `python scripts/gen_readme.py`) and run `npm run compile` before submitting.
+
 ## 🙏 Acknowledgments
 
 - [Lua Language Server](https://github.com/LuaLS/lua-language-server) — sumneko
 - The API documentation is copyrighted by [miHoYo](https://www.mihoyo.com/); this project is merely a community development aid and is not affiliated with the official team.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE). Source code: [https://github.com/centralshadow/miliastra-lua-api](https://github.com/centralshadow/miliastra-lua-api).
 
 ---
 
@@ -204,7 +218,7 @@ This extension relies on the language service of sumneko. It is recommended to d
 
 <a id="chinese"></a>
 
-# Genshin UGC Lua API（中文说明）
+# Miliastra Lua API（中文说明）
 
 <div align="center">
 
@@ -213,6 +227,8 @@ This extension relies on the language service of sumneko. It is recommended to d
 **为《原神》千星奇域客户端脚本开发提供完整智能支持的 VSCode 扩展**
 
 自动补全 · 悬浮文档 · 类型检查 · 代码片段
+
+[GitHub 仓库](https://github.com/centralshadow/miliastra-lua-api) · [问题反馈](https://github.com/centralshadow/miliastra-lua-api/issues) · [MIT 协议](LICENSE)
 
 基于 [Lua Language Server (sumneko)](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)
 
@@ -287,13 +303,13 @@ game.Tween(c, {localScaleX = 2}, 0.5)
 
 ## 📦 覆盖的 API 范围
 
-数据整理自[官方综合指南·客户端控件API文档](https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4)，覆盖：
+数据整理自[官方综合指南·客户端控件API文档](https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4)（更新于 2026-11-11），覆盖：
 
 - **脚本生命周期**：`OnInit` / `OnStart` / `OnEnable` / `OnDisable` / `OnUpdate` / `OnLevelUpdate` / `OnDestroy`
-- **全局 API**：`print`、`printerr`、`typeof`、`math.isnan/isinf`
-- **全局对象**：`script`（Script 类）、`game`（26 个函数）、`Enum`（27 种枚举 / 394 个枚举值）、`Color`
+- **全局 API**：`print`、`printerr`、`typeof`、`debug.traceback`、`math.isnan/isinf`
+- **全局对象**：`script`（Script 类）、`game`（26 个函数）、`Enum`（27 种枚举 / 396 个枚举值）、`Color`
 - **类**：`Script`、`Tween`、`TweenSequence`、`ServerSignal`、`CursorEventData`、`EnumItem`
-- **客户端控件**：`ClientUIBaseControl` 及 11 个子控件类（图片、文本框、文本视窗、预设按钮、光标检测区域、网格视窗、按键提示、界面动效、全屏动效、容器节点、模板引用），共 24 个 `@class` 定义
+- **客户端控件**：`ClientUIBaseControl` 及 11 个子控件类（图片、文本框、文本视窗、预设按钮、光标检测区域、网格视窗、按键提示、界面动效、全屏动效、容器节点、模板引用），共 19 个 `@class` 定义
 
 ## 🚀 使用
 
@@ -339,16 +355,16 @@ end
 
 | 命令 | 说明 |
 |---|---|
-| `Genshin UGC: 重启 Lua Server` | 手动重启语言服务，使定义重新加载 |
+| `Miliastra Lua: 重启 Lua Server` | 手动重启语言服务，使定义重新加载 |
 
 ## 🔧 工作原理
 
 ```
-官方 API 文档 (HTML)
-      │  parse_api.py（BeautifulSoup 解析）
+官方 API 文档 (Markdown)
+      │  scripts/parse_api.py（Markdown 表格解析）
       ▼
-   api.json（259 条结构化条目 + 27 种枚举）
-      │  gen_library.py（LuaCATS 注解生成）
+   api.json（264 条结构化条目 + 27 种枚举 / 396 个枚举值）
+      │  scripts/gen_library.py（LuaCATS 注解生成）
       ▼
   ugc_api.lua（---@meta 定义文件）
       │  扩展激活时注入
@@ -360,15 +376,17 @@ Lua.workspace.library ──► lua-language-server 读取
 
 扩展激活时（`onLanguage:lua`）将自带的 `library/ugc_api.lua` 目录写入全局 `Lua.workspace.library` 设置。该文件以 `---@meta` 开头，仅供语言服务使用，不影响用户项目的诊断。注入不修改用户项目根目录的 `.luarc.json`。
 
+API 数据可通过 `scripts/` 中的脚本重新生成：先执行 `python scripts/parse_api.py <api.md 路径>`，再执行 `python scripts/gen_library.py`。
+
 ## ❓ 常见问题
 
 <details>
 <summary><b>输入 game. 没有补全？</b></summary>
 
 1. 确认已安装并启用 *Lua by sumneko* 扩展；
-2. 打开输出面板（`Ctrl+Shift+U`）→ 选择 `Genshin UGC Lua` 通道，查看注入日志；
+2. 打开输出面板（`Ctrl+Shift+U`）→ 选择 `Miliastra Lua` 通道，查看注入日志；
 3. 检查全局设置中 `Lua.workspace.library` 是否包含本扩展的 `library` 路径；
-4. 执行命令 `Genshin UGC: 重启 Lua Server`。
+4. 执行命令 `Miliastra Lua: 重启 Lua Server`。
 </details>
 
 <details>
@@ -395,10 +413,20 @@ Lua.workspace.library ──► lua-language-server 读取
 - 枚举定义以字符串字面量生成，与运行时行为一致但仅用于提示；
 - 定义数据为快照版本，官方 API 变更后需等待更新。
 
+## 🤝 参与贡献
+
+源码仓库与问题反馈：[centralshadow/miliastra-lua-api](https://github.com/centralshadow/miliastra-lua-api)，欢迎提交 Issue 与 Pull Request。
+
+修改 API 定义时，请同步重新生成数据、LuaCATS 定义与 README（`python scripts/parse_api.py <api.md 路径>`、`python scripts/gen_library.py`、`python scripts/gen_readme.py`），并在提交前执行 `npm run compile`。
+
 ## 🙏 致谢
 
 - [Lua Language Server](https://github.com/LuaLS/lua-language-server) — sumneko
 - API 文档版权归 [米哈游](https://www.mihoyo.com/) 所有，本项目仅为社区开发辅助工具，与官方无关
+
+## 📄 开源协议
+
+本项目基于 [MIT 协议](LICENSE) 开源。源码地址：[https://github.com/centralshadow/miliastra-lua-api](https://github.com/centralshadow/miliastra-lua-api)。
 
 ---
 

@@ -1,9 +1,19 @@
 {
   "name": "genshin-ugc-lua-api",
-  "displayName": "Genshin UGC Lua API",
+  "displayName": "Miliastra Lua API",
   "description": "原神·千星奇域客户端脚本 API 智能提示与类型检查",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "publisher": "centralshadow",
+  "author": "centralshadow",
+  "license": "MIT",
+  "homepage": "https://github.com/centralshadow/miliastra-lua-api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/centralshadow/miliastra-lua-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/centralshadow/miliastra-lua-api/issues"
+  },
   "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.103.0"
@@ -29,7 +39,7 @@
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
-      "title": "Genshin UGC Lua",
+      "title": "Miliastra Lua",
       "properties": {
         "genshinUgc.injectLibrary": {
           "type": "boolean",
@@ -46,7 +56,7 @@
     "commands": [
       {
         "command": "genshinUgc.restartLuaServer",
-        "title": "Genshin UGC: 重启 Lua Server"
+        "title": "Miliastra Lua: 重启 Lua Server"
       }
     ],
     "snippets": [

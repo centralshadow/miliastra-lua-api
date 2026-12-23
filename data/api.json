@@ -1,15 +1,18 @@
 {
   "meta": {
-    "source": "原神千星奇域·综合指南.html",
-    "generated_at": "2026-09-23T17:30:32",
+    "source": "客户端控件API文档",
+    "source_id": "mhtakr07vej4",
+    "source_url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4",
+    "source_updated": "2026-11-11 17:18:52",
+    "generated_at": "2026-12-23T16:56:00",
     "counts": {
-      "entries": 259,
-      "functions": 157,
+      "entries": 264,
+      "functions": 162,
       "fields": 100,
       "globals": 2,
       "enum_types": 27,
-      "enum_values": 394,
-      "warnings": 2
+      "enum_values": 396,
+      "warnings": 0
     }
   },
   "entries": [
@@ -82,16 +85,11 @@
       "params": [
         {
           "name": "dt",
-          "type": "any",
+          "type": "number",
           "optional": false
         }
       ],
-      "returns": [
-        {
-          "name": "dt",
-          "type": "number"
-        }
-      ],
+      "returns": [],
       "doc": "脚本逐帧更新时调用，不受关卡时停影响",
       "class": "",
       "section": [
@@ -108,16 +106,11 @@
       "params": [
         {
           "name": "dt",
-          "type": "any",
+          "type": "number",
           "optional": false
         }
       ],
-      "returns": [
-        {
-          "name": "dt",
-          "type": "number"
-        }
-      ],
+      "returns": [],
       "doc": "关卡逐帧更新时调用，受关卡时停影响",
       "class": "",
       "section": [
@@ -154,7 +147,7 @@
         }
       ],
       "returns": [],
-      "doc": "控制当前脚本的 Tick 更新； false 关闭， true 重新启用",
+      "doc": "控制当前脚本的 Tick 更新；false 关闭，true 重新启用",
       "class": "Script",
       "section": [
         "具体介绍",
@@ -257,7 +250,7 @@
           "type": "string"
         }
       ],
-      "doc": "生成并返回调用栈文本； message 添加文本开头的说明， level 指定调用栈起始层级；该函数仅返回文本，不自动写入日志",
+      "doc": "生成并返回调用栈文本；message 添加文本开头的说明，level 指定调用栈起始层级；该函数仅返回文本，不自动写入日志",
       "class": "",
       "section": [
         "具体介绍",
@@ -274,7 +267,7 @@
       "params": [],
       "returns": [],
       "doc": "将当前客户端控件树按父子层级写入日志",
-      "class": "",
+      "class": "game",
       "section": [
         "具体介绍",
         "全局API",
@@ -397,7 +390,7 @@
           "type": "ColorValue"
         }
       ],
-      "doc": "由 0–255 RGBA 创建颜色； a 可省略，也可传 nil 。传nil时等同于255（不透明）",
+      "doc": "由 0–255 RGBA 创建颜色；a 可省略，也可传 nil。传nil时等同于255（不透明）",
       "class": "Color",
       "section": [
         "具体介绍",
@@ -476,7 +469,7 @@
           "type": "ColorValue"
         }
       ],
-      "doc": "由 0–255 RGBA 创建颜色； a 可省略或传 nil 。传nil时等同于255（不透明）",
+      "doc": "由 0–255 RGBA 创建颜色；a 可省略或传 nil。传nil时等同于255（不透明）",
       "class": "Color",
       "section": [
         "具体介绍",
@@ -1086,8 +1079,8 @@
       "class": "game",
       "section": [
         "具体介绍",
-        "game",
-        "(3)补间动画、服务器信号与自定义变量"
+        "Tween",
+        "(1)创建"
       ]
     },
     {
@@ -1107,8 +1100,8 @@
       "class": "game",
       "section": [
         "具体介绍",
-        "game",
-        "(3)补间动画、服务器信号与自定义变量"
+        "TweenSequence",
+        "(1)创建"
       ]
     },
     {
@@ -1134,8 +1127,8 @@
       "class": "game",
       "section": [
         "具体介绍",
-        "game",
-        "(3)补间动画、服务器信号与自定义变量"
+        "ServerSignal",
+        "(1)创建"
       ]
     },
     {
@@ -1184,7 +1177,7 @@
         }
       ],
       "returns": [],
-      "doc": "单人模式下设置关卡时停状态； true 开启， false 关闭；不暂停脚本自身",
+      "doc": "单人模式下设置关卡时停状态；true 开启，false 关闭；不暂停脚本自身",
       "class": "game",
       "section": [
         "具体介绍",
@@ -1425,7 +1418,7 @@
           "type": "Tween"
         }
       ],
-      "doc": "设置 tweenDataTable 中目标值的解释方式； false 表示绝对目标值， true 表示相对当前值的增量",
+      "doc": "设置 tweenDataTable 中目标值的解释方式；false 表示绝对目标值，true 表示相对当前值的增量",
       "class": "Tween",
       "section": [
         "具体介绍",
@@ -1532,7 +1525,7 @@
         }
       ],
       "returns": [],
-      "doc": "销毁实例； true 表示先切换到结束状态并触发完成回调， false 表示保持当前状态结束且不触发完成回调",
+      "doc": "销毁实例；true 表示先切换到结束状态并触发完成回调，false 表示保持当前状态结束且不触发完成回调",
       "class": "Tween",
       "section": [
         "具体介绍",
@@ -1892,7 +1885,7 @@
         }
       ],
       "returns": [],
-      "doc": "销毁序列； true 表示先完成， false 表示保持当前状态结束",
+      "doc": "销毁序列；true 表示先完成，false 表示保持当前状态结束",
       "class": "TweenSequence",
       "section": [
         "具体介绍",
@@ -2000,7 +1993,7 @@
         }
       ],
       "returns": [],
-      "doc": "paramType 指定参数类型， paramValue 指定参数值",
+      "doc": "paramType 指定参数类型，paramValue 指定参数值",
       "class": "ServerSignal",
       "section": [
         "具体介绍",
@@ -2016,7 +2009,7 @@
       "signature": "ServerSignal:SendSignal()",
       "params": [],
       "returns": [],
-      "doc": "发送已构建的 服务器信号",
+      "doc": "发送已构建的服务器信号",
       "class": "ServerSignal",
       "section": [
         "具体介绍",
@@ -2517,7 +2510,7 @@
       "name": "active",
       "type": "boolean",
       "access": "readonly",
-      "doc": "激活状态； true 时控件可见且挂载脚本逻辑运行， false 时控件不可见且脚本逻辑停止运行。默认为false。",
+      "doc": "激活状态；true 时控件可见且挂载脚本逻辑运行，false 时控件不可见且脚本逻辑停止运行。默认为false。",
       "class": "ClientUIBaseControl",
       "section": [
         "具体介绍",
@@ -2841,9 +2834,9 @@
       ]
     },
     {
-      "id": "GetChildren",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetChildren",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetChildren",
       "signature": "GetChildren()",
       "params": [],
@@ -2862,9 +2855,9 @@
       ]
     },
     {
-      "id": "GetChild",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetChild",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetChild",
       "signature": "GetChild(name)",
       "params": [
@@ -2889,9 +2882,9 @@
       ]
     },
     {
-      "id": "FindChild",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:FindChild",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "FindChild",
       "signature": "FindChild(path)",
       "params": [
@@ -2916,9 +2909,9 @@
       ]
     },
     {
-      "id": "SetActive",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetActive",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetActive",
       "signature": "SetActive(active)",
       "params": [
@@ -2938,9 +2931,9 @@
       ]
     },
     {
-      "id": "SetVisible",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetVisible",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetVisible",
       "signature": "SetVisible(visible)",
       "params": [
@@ -2960,9 +2953,9 @@
       ]
     },
     {
-      "id": "GetSiblingIndex",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetSiblingIndex",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetSiblingIndex",
       "signature": "GetSiblingIndex()",
       "params": [],
@@ -2981,9 +2974,9 @@
       ]
     },
     {
-      "id": "SetSiblingIndex",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetSiblingIndex",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetSiblingIndex",
       "signature": "SetSiblingIndex(index)",
       "params": [
@@ -3008,9 +3001,9 @@
       ]
     },
     {
-      "id": "SetAsFirstSibling",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetAsFirstSibling",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetAsFirstSibling",
       "signature": "SetAsFirstSibling()",
       "params": [],
@@ -3029,9 +3022,9 @@
       ]
     },
     {
-      "id": "SetAsLastSibling",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetAsLastSibling",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetAsLastSibling",
       "signature": "SetAsLastSibling()",
       "params": [],
@@ -3050,20 +3043,20 @@
       ]
     },
     {
-      "id": "GetAnchoredPosition",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetAnchoredPosition",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetAnchoredPosition",
       "signature": "GetAnchoredPosition()",
       "params": [],
       "returns": [
         {
-          "name": null,
-          "type": "x"
+          "name": "x",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "y"
+          "name": "y",
+          "type": "number"
         }
       ],
       "doc": "无父层级时，以画布左下为原点获取位置；存在父层级时，获取与父层级中心的相对偏移。",
@@ -3075,9 +3068,9 @@
       ]
     },
     {
-      "id": "SetAnchoredPosition",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetAnchoredPosition",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetAnchoredPosition",
       "signature": "SetAnchoredPosition(x, y)",
       "params": [
@@ -3102,20 +3095,20 @@
       ]
     },
     {
-      "id": "GetSizeDelta",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetSizeDelta",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetSizeDelta",
       "signature": "GetSizeDelta()",
       "params": [],
       "returns": [
         {
-          "name": null,
-          "type": "x"
+          "name": "x",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "y"
+          "name": "y",
+          "type": "number"
         }
       ],
       "doc": "获取大小",
@@ -3127,9 +3120,9 @@
       ]
     },
     {
-      "id": "SetSizeDelta",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetSizeDelta",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetSizeDelta",
       "signature": "SetSizeDelta(x, y)",
       "params": [
@@ -3154,20 +3147,20 @@
       ]
     },
     {
-      "id": "GetAnchorMin",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetAnchorMin",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetAnchorMin",
       "signature": "GetAnchorMin()",
       "params": [],
       "returns": [
         {
-          "name": null,
-          "type": "x"
+          "name": "x",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "y"
+          "name": "y",
+          "type": "number"
         }
       ],
       "doc": "获取最小锚点",
@@ -3179,9 +3172,9 @@
       ]
     },
     {
-      "id": "SetAnchorMin",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetAnchorMin",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetAnchorMin",
       "signature": "SetAnchorMin(x, y)",
       "params": [
@@ -3206,20 +3199,20 @@
       ]
     },
     {
-      "id": "GetAnchorMax",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetAnchorMax",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetAnchorMax",
       "signature": "GetAnchorMax()",
       "params": [],
       "returns": [
         {
-          "name": null,
-          "type": "x"
+          "name": "x",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "y"
+          "name": "y",
+          "type": "number"
         }
       ],
       "doc": "获取最大锚点",
@@ -3231,9 +3224,9 @@
       ]
     },
     {
-      "id": "SetAnchorMax",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetAnchorMax",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetAnchorMax",
       "signature": "SetAnchorMax(x, y)",
       "params": [
@@ -3258,20 +3251,20 @@
       ]
     },
     {
-      "id": "GetPivot",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetPivot",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetPivot",
       "signature": "GetPivot()",
       "params": [],
       "returns": [
         {
-          "name": null,
-          "type": "x"
+          "name": "x",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "y"
+          "name": "y",
+          "type": "number"
         }
       ],
       "doc": "获取中心",
@@ -3283,9 +3276,9 @@
       ]
     },
     {
-      "id": "SetPivot",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetPivot",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetPivot",
       "signature": "SetPivot(x, y)",
       "params": [
@@ -3310,24 +3303,24 @@
       ]
     },
     {
-      "id": "GetLocalScale",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetLocalScale",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetLocalScale",
       "signature": "GetLocalScale()",
       "params": [],
       "returns": [
         {
-          "name": null,
-          "type": "x"
+          "name": "x",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "y"
+          "name": "y",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "z"
+          "name": "z",
+          "type": "number"
         }
       ],
       "doc": "获取缩放",
@@ -3339,9 +3332,9 @@
       ]
     },
     {
-      "id": "SetLocalScale",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetLocalScale",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetLocalScale",
       "signature": "SetLocalScale(x, y, z)",
       "params": [
@@ -3371,24 +3364,24 @@
       ]
     },
     {
-      "id": "GetLocalRotation",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetLocalRotation",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetLocalRotation",
       "signature": "GetLocalRotation()",
       "params": [],
       "returns": [
         {
-          "name": null,
-          "type": "x"
+          "name": "x",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "y"
+          "name": "y",
+          "type": "number"
         },
         {
-          "name": null,
-          "type": "z"
+          "name": "z",
+          "type": "number"
         }
       ],
       "doc": "获取旋转",
@@ -3400,9 +3393,9 @@
       ]
     },
     {
-      "id": "SetLocalRotation",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetLocalRotation",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetLocalRotation",
       "signature": "SetLocalRotation(x, y, z)",
       "params": [
@@ -3432,9 +3425,9 @@
       ]
     },
     {
-      "id": "GetScriptByPath",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetScriptByPath",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetScriptByPath",
       "signature": "GetScriptByPath(scriptPath)",
       "params": [
@@ -3459,9 +3452,9 @@
       ]
     },
     {
-      "id": "GetScript",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetScript",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetScript",
       "signature": "GetScript(scriptMappingId)",
       "params": [
@@ -3486,9 +3479,9 @@
       ]
     },
     {
-      "id": "GetScripts",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetScripts",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetScripts",
       "signature": "GetScripts()",
       "params": [],
@@ -3507,9 +3500,9 @@
       ]
     },
     {
-      "id": "AddKeyEventListener",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:AddKeyEventListener",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "AddKeyEventListener",
       "signature": "AddKeyEventListener(eventType, callback)",
       "params": [
@@ -3525,7 +3518,7 @@
         }
       ],
       "returns": [],
-      "doc": "注册指定按键事件监听；回调返回 boolean ；移除单个监听时需保留该回调引用。同一个容器中，如果交互按键事件被lua回调响应，并标记为已处理，容器内的其他按键不会也响应此次按键事件",
+      "doc": "注册指定按键事件监听；回调返回 boolean；移除单个监听时需保留该回调引用。同一个容器中，如果交互按键事件被lua回调响应，并标记为已处理，容器内的其他按键不会也响应此次按键事件",
       "class": "ClientUIBaseControl",
       "section": [
         "具体介绍",
@@ -3534,9 +3527,9 @@
       ]
     },
     {
-      "id": "RemoveKeyEventListener",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:RemoveKeyEventListener",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "RemoveKeyEventListener",
       "signature": "RemoveKeyEventListener(eventType, callback)",
       "params": [
@@ -3561,9 +3554,9 @@
       ]
     },
     {
-      "id": "RemoveKeyEventListeners",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:RemoveKeyEventListeners",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "RemoveKeyEventListeners",
       "signature": "RemoveKeyEventListeners(eventType)",
       "params": [
@@ -3583,9 +3576,9 @@
       ]
     },
     {
-      "id": "RemoveAllKeyEventListeners",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:RemoveAllKeyEventListeners",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "RemoveAllKeyEventListeners",
       "signature": "RemoveAllKeyEventListeners()",
       "params": [],
@@ -3599,9 +3592,9 @@
       ]
     },
     {
-      "id": "AddNavigationEventListener",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:AddNavigationEventListener",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "AddNavigationEventListener",
       "signature": "AddNavigationEventListener(eventType, callback)",
       "params": [
@@ -3626,9 +3619,9 @@
       ]
     },
     {
-      "id": "RemoveNavigationEventListener",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:RemoveNavigationEventListener",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "RemoveNavigationEventListener",
       "signature": "RemoveNavigationEventListener(eventType, callback)",
       "params": [
@@ -3653,9 +3646,9 @@
       ]
     },
     {
-      "id": "RemoveNavigationEventListeners",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:RemoveNavigationEventListeners",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "RemoveNavigationEventListeners",
       "signature": "RemoveNavigationEventListeners(eventType)",
       "params": [
@@ -3675,9 +3668,9 @@
       ]
     },
     {
-      "id": "RemoveAllNavigationEventListeners",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:RemoveAllNavigationEventListeners",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "RemoveAllNavigationEventListeners",
       "signature": "RemoveAllNavigationEventListeners()",
       "params": [],
@@ -3691,26 +3684,26 @@
       ]
     },
     {
-      "id": "SetControllerNavigation",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:SetControllerNavigation",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "SetControllerNavigation",
       "signature": "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
       "params": [
         {
           "name": "navigationDir",
-          "type": "any",
+          "type": "ControllerNavigationDir",
           "optional": false
         },
         {
           "name": "navigationMode",
-          "type": "any",
+          "type": "ControllerNavigationMode",
           "optional": false
         },
         {
           "name": "navigationTarget",
-          "type": "any",
-          "optional": false
+          "type": "ClientUIBaseControl?",
+          "optional": true
         }
       ],
       "returns": [],
@@ -3723,26 +3716,26 @@
       ]
     },
     {
-      "id": "GetControllerNavigation",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIBaseControl:GetControllerNavigation",
+      "kind": "method",
+      "owner": "ClientUIBaseControl",
       "name": "GetControllerNavigation",
       "signature": "GetControllerNavigation(navigationDir)",
       "params": [
         {
           "name": "navigationDir",
-          "type": "any",
+          "type": "ControllerNavigationDir",
           "optional": false
         }
       ],
       "returns": [
         {
-          "name": null,
-          "type": "navigationMode"
+          "name": "navigationMode",
+          "type": "ControllerNavigationMode"
         },
         {
-          "name": null,
-          "type": "navigationTarget"
+          "name": "navigationTarget",
+          "type": "ClientUIBaseControl"
         }
       ],
       "doc": "获取指定方向的导航模式和目标控件",
@@ -4015,7 +4008,7 @@
       "name": "fillAmount",
       "type": "number",
       "access": "readwrite",
-      "doc": "进度",
+      "doc": "进度、Tweenable",
       "class": "ClientUIImageControl",
       "section": [
         "具体介绍",
@@ -4024,9 +4017,9 @@
       ]
     },
     {
-      "id": "SetImage",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetImage",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetImage",
       "signature": "SetImage(imageSource, imageId)",
       "params": [
@@ -4051,9 +4044,9 @@
       ]
     },
     {
-      "id": "SetSoftEdgeWidth",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetSoftEdgeWidth",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetSoftEdgeWidth",
       "signature": "SetSoftEdgeWidth(widthX, widthY)",
       "params": [
@@ -4078,9 +4071,9 @@
       ]
     },
     {
-      "id": "SetFillUnused",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetFillUnused",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetFillUnused",
       "signature": "SetFillUnused()",
       "params": [],
@@ -4094,9 +4087,9 @@
       ]
     },
     {
-      "id": "SetFillHorizontal",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetFillHorizontal",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetFillHorizontal",
       "signature": "SetFillHorizontal(fillHorizontalType, fillAmount)",
       "params": [
@@ -4121,9 +4114,9 @@
       ]
     },
     {
-      "id": "SetFillVertical",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetFillVertical",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetFillVertical",
       "signature": "SetFillVertical(fillVerticalType, fillAmount)",
       "params": [
@@ -4148,9 +4141,9 @@
       ]
     },
     {
-      "id": "SetFillRadial90",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetFillRadial90",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetFillRadial90",
       "signature": "SetFillRadial90(fillRadial90Type, fillAmount)",
       "params": [
@@ -4175,9 +4168,9 @@
       ]
     },
     {
-      "id": "SetFillRadial180",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetFillRadial180",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetFillRadial180",
       "signature": "SetFillRadial180(fillRadialType, fillAmount)",
       "params": [
@@ -4202,9 +4195,9 @@
       ]
     },
     {
-      "id": "SetFillRadial360",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIImageControl:SetFillRadial360",
+      "kind": "method",
+      "owner": "ClientUIImageControl",
       "name": "SetFillRadial360",
       "signature": "SetFillRadial360(fillRadialType, fillAmount)",
       "params": [
@@ -4604,9 +4597,9 @@
       ]
     },
     {
-      "id": "AddCursorEventListener",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIPresetButtonControl:AddCursorEventListener",
+      "kind": "method",
+      "owner": "ClientUIPresetButtonControl",
       "name": "AddCursorEventListener",
       "signature": "AddCursorEventListener(eventType, callback)",
       "params": [
@@ -4631,9 +4624,9 @@
       ]
     },
     {
-      "id": "RemoveCursorEventListener",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIPresetButtonControl:RemoveCursorEventListener",
+      "kind": "method",
+      "owner": "ClientUIPresetButtonControl",
       "name": "RemoveCursorEventListener",
       "signature": "RemoveCursorEventListener(eventType, callback)",
       "params": [
@@ -4658,9 +4651,9 @@
       ]
     },
     {
-      "id": "RemoveCursorEventListeners",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIPresetButtonControl:RemoveCursorEventListeners",
+      "kind": "method",
+      "owner": "ClientUIPresetButtonControl",
       "name": "RemoveCursorEventListeners",
       "signature": "RemoveCursorEventListeners(eventType)",
       "params": [
@@ -4680,9 +4673,9 @@
       ]
     },
     {
-      "id": "RemoveAllCursorEventListeners",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIPresetButtonControl:RemoveAllCursorEventListeners",
+      "kind": "method",
+      "owner": "ClientUIPresetButtonControl",
       "name": "RemoveAllCursorEventListeners",
       "signature": "RemoveAllCursorEventListeners()",
       "params": [],
@@ -4696,14 +4689,14 @@
       ]
     },
     {
-      "id": "SimulateCursorClick",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIPresetButtonControl:SimulateCursorClick",
+      "kind": "method",
+      "owner": "ClientUIPresetButtonControl",
       "name": "SimulateCursorClick",
       "signature": "SimulateCursorClick()",
       "params": [],
       "returns": [],
-      "doc": "按顺序模拟 CursorDown 、 CursorUp 与 CursorClick",
+      "doc": "按顺序模拟 CursorDown、CursorUp 与 CursorClick",
       "class": "ClientUIPresetButtonControl",
       "section": [
         "具体介绍",
@@ -4724,6 +4717,114 @@
         "具体介绍",
         "ClientUICursorEventAreaControl",
         "(1)字段"
+      ]
+    },
+    {
+      "id": "ClientUICursorEventAreaControl:AddCursorEventListener",
+      "kind": "method",
+      "owner": "ClientUICursorEventAreaControl",
+      "name": "AddCursorEventListener",
+      "signature": "AddCursorEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "注册指定光标事件监听；回调接收 CursorEventData",
+      "class": "ClientUICursorEventAreaControl",
+      "section": [
+        "具体介绍",
+        "ClientUICursorEventAreaControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUICursorEventAreaControl:RemoveCursorEventListener",
+      "kind": "method",
+      "owner": "ClientUICursorEventAreaControl",
+      "name": "RemoveCursorEventListener",
+      "signature": "RemoveCursorEventListener(eventType, callback)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定光标事件和回调的监听",
+      "class": "ClientUICursorEventAreaControl",
+      "section": [
+        "具体介绍",
+        "ClientUICursorEventAreaControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUICursorEventAreaControl:RemoveCursorEventListeners",
+      "kind": "method",
+      "owner": "ClientUICursorEventAreaControl",
+      "name": "RemoveCursorEventListeners",
+      "signature": "RemoveCursorEventListeners(eventType)",
+      "params": [
+        {
+          "name": "eventType",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "doc": "移除指定光标事件的全部监听",
+      "class": "ClientUICursorEventAreaControl",
+      "section": [
+        "具体介绍",
+        "ClientUICursorEventAreaControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUICursorEventAreaControl:RemoveAllCursorEventListeners",
+      "kind": "method",
+      "owner": "ClientUICursorEventAreaControl",
+      "name": "RemoveAllCursorEventListeners",
+      "signature": "RemoveAllCursorEventListeners()",
+      "params": [],
+      "returns": [],
+      "doc": "移除全部光标事件监听",
+      "class": "ClientUICursorEventAreaControl",
+      "section": [
+        "具体介绍",
+        "ClientUICursorEventAreaControl",
+        "(2)方法"
+      ]
+    },
+    {
+      "id": "ClientUICursorEventAreaControl:SimulateCursorClick",
+      "kind": "method",
+      "owner": "ClientUICursorEventAreaControl",
+      "name": "SimulateCursorClick",
+      "signature": "SimulateCursorClick()",
+      "params": [],
+      "returns": [],
+      "doc": "按顺序模拟 CursorDown、CursorUp 与 CursorClick",
+      "class": "ClientUICursorEventAreaControl",
+      "section": [
+        "具体介绍",
+        "ClientUICursorEventAreaControl",
+        "(2)方法"
       ]
     },
     {
@@ -4967,9 +5068,9 @@
       ]
     },
     {
-      "id": "RefreshItems",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIGridScrollerControl:RefreshItems",
+      "kind": "method",
+      "owner": "ClientUIGridScrollerControl",
       "name": "RefreshItems",
       "signature": "RefreshItems(itemCount, refreshCallback)",
       "params": [
@@ -4985,7 +5086,7 @@
         }
       ],
       "returns": [],
-      "doc": "刷新列表项并逐项调用回调；刷新回调形式为 fun(control: ClientUIBaseControl, index: integer) ，参数依次为当前列表项控件和列表项索引",
+      "doc": "刷新列表项并逐项调用回调；刷新回调形式为 fun(control: ClientUIBaseControl, index: integer)，参数依次为当前列表项控件和列表项索引",
       "class": "ClientUIGridScrollerControl",
       "section": [
         "具体介绍",
@@ -4994,9 +5095,9 @@
       ]
     },
     {
-      "id": "GetItemIndex",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIGridScrollerControl:GetItemIndex",
+      "kind": "method",
+      "owner": "ClientUIGridScrollerControl",
       "name": "GetItemIndex",
       "signature": "GetItemIndex(control)",
       "params": [
@@ -5021,9 +5122,9 @@
       ]
     },
     {
-      "id": "GetItemSize",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIGridScrollerControl:GetItemSize",
+      "kind": "method",
+      "owner": "ClientUIGridScrollerControl",
       "name": "GetItemSize",
       "signature": "GetItemSize()",
       "params": [],
@@ -5046,9 +5147,9 @@
       ]
     },
     {
-      "id": "GetItemSpacing",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIGridScrollerControl:GetItemSpacing",
+      "kind": "method",
+      "owner": "ClientUIGridScrollerControl",
       "name": "GetItemSpacing",
       "signature": "GetItemSpacing()",
       "params": [],
@@ -5071,9 +5172,9 @@
       ]
     },
     {
-      "id": "GetPadding",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIGridScrollerControl:GetPadding",
+      "kind": "method",
+      "owner": "ClientUIGridScrollerControl",
       "name": "GetPadding",
       "signature": "GetPadding()",
       "params": [],
@@ -5104,9 +5205,9 @@
       ]
     },
     {
-      "id": "ScrollToItemAt",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIGridScrollerControl:ScrollToItemAt",
+      "kind": "method",
+      "owner": "ClientUIGridScrollerControl",
       "name": "ScrollToItemAt",
       "signature": "ScrollToItemAt(index, scrollAlignType)",
       "params": [
@@ -5131,9 +5232,9 @@
       ]
     },
     {
-      "id": "GetContentLength",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIGridScrollerControl:GetContentLength",
+      "kind": "method",
+      "owner": "ClientUIGridScrollerControl",
       "name": "GetContentLength",
       "signature": "GetContentLength()",
       "params": [],
@@ -5227,9 +5328,9 @@
       ]
     },
     {
-      "id": "PlayAnimation",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIAnimationControl:PlayAnimation",
+      "kind": "method",
+      "owner": "ClientUIAnimationControl",
       "name": "PlayAnimation",
       "signature": "PlayAnimation()",
       "params": [],
@@ -5243,9 +5344,9 @@
       ]
     },
     {
-      "id": "StopAnimation",
-      "kind": "function",
-      "owner": null,
+      "id": "ClientUIAnimationControl:StopAnimation",
+      "kind": "method",
+      "owner": "ClientUIAnimationControl",
       "name": "StopAnimation",
       "signature": "StopAnimation()",
       "params": [],
@@ -5744,6 +5845,16 @@
       {
         "name": "PrefabIdList",
         "desc": "元件 ID 列表",
+        "extra": null
+      },
+      {
+        "name": "PlayerCredential",
+        "desc": "玩家凭证",
+        "extra": null
+      },
+      {
+        "name": "PlayerCredentialList",
+        "desc": "玩家凭证列表",
         "extra": null
       }
     ],
@@ -7390,38 +7501,19 @@
       }
     ]
   },
-  "skipped_tables": [
-    {
-      "header": [
-        "名词中文",
-        "名词英文"
-      ],
-      "section": [
-        "术语约定"
-      ],
-      "first_row_sample": [
-        "脚本",
-        "Script"
-      ]
-    },
-    {
-      "header": [
-        "类型",
-        "控件名"
-      ],
-      "section": [
-        "具体介绍",
-        "客户端控件",
-        "(1)继承关系"
-      ],
-      "first_row_sample": [
-        "ClientUIImageControl",
-        "图片"
-      ]
-    }
-  ],
-  "warnings": [
-    "跳过未识别表格: 表头=['名词中文', '名词英文']  章节=术语约定",
-    "跳过未识别表格: 表头=['类型', '控件名']  章节=具体介绍/客户端控件/(1)继承关系"
-  ]
+  "inheritance": {
+    "ClientUIImageControl": "ClientUIBaseControl",
+    "ClientUITextBoxControl": "ClientUIBaseControl",
+    "ClientUITextWindowControl": "ClientUIBaseControl",
+    "ClientUIPresetButtonControl": "ClientUIBaseControl",
+    "ClientUICursorEventAreaControl": "ClientUIBaseControl",
+    "ClientUIGridScrollerControl": "ClientUIBaseControl",
+    "ClientUIKeyHintControl": "ClientUIBaseControl",
+    "ClientUIAnimationControl": "ClientUIBaseControl",
+    "ClientUIFullscreenAnimationControl": "ClientUIBaseControl",
+    "ClientUIContainerControl": "ClientUIBaseControl",
+    "ClientUIReferenceControl": "ClientUIBaseControl"
+  },
+  "skipped_tables": [],
+  "warnings": []
 }
